@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDU Instagram Demo</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident studio pitch to a university, warm and exact
+   IDEA   RDU's own Instagram, reimagined and already "live": real phone, real grid, real reels
+   PICTURE the redesigned profile on a phone beside a playing reel, posts rendered at true 4:5
+   COLOUR RDU logo red #DF2122 leads in full bands, Nicosia limestone supports, near-black night band for reels
+   TYPE   Archivo (wide, heavy) for display + Inter for text; both carry Turkish letters
+   LAYOUT laptop: title column + two phones; 720px: title over phones; phone: title, profile phone, reel */
+:root{color-scheme:light;--red:#DF2122;--red-d:#A9141A;--stone:#F4EADB;--stone2:#E6D2AE;--ink:#1B1513;--mute:#6A5D55;--line:#E4D8C6;--night:#17100E;--night2:#241917;--blue:#0095F6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,58px);font-weight:850}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:750}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;max-width:62ch;color:var(--mute)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head .lead{justify-self:end}
+.kicker{font-weight:600;font-size:14px;color:var(--red);margin-bottom:10px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{flex:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.brand img{width:34px;height:34px}
+.links{display:flex;gap:4px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:10px 9px;border-radius:999px;color:var(--mute)}
+.links a:hover{background:var(--stone);color:var(--ink)}
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:var(--red-d);opacity:.55}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,.8fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero .lead{color:#FFE3DF;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #fff}
+.btn.solid{background:#fff;color:var(--red)}
+.btn:focus-visible,.links a:focus-visible,button:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:#FFE3DF}
+.facts b{color:#fff;font-size:22px;font-family:Archivo;font-stretch:112%;display:block;line-height:1}
+.by{margin-top:28px;font-size:14px;color:#FFD3CD;border-top:1px solid rgba(255,255,255,.3);padding-top:14px;max-width:46ch}
+/* phone */
+.phone{background:#0E0B0A;border-radius:44px;padding:10px;box-shadow:0 30px 60px -20px rgba(40,0,0,.55),0 0 0 1.5px #3a2d2a inset;width:100%;max-width:340px;margin:0 auto}
+.screen{background:#fff;color:#111;border-radius:34px;overflow:hidden;position:relative;font-family:Inter,system-ui,sans-serif}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:12px;font-weight:600}
+.island{width:84px;height:22px;background:#0E0B0A;border-radius:20px}
+.sbar .ic{display:flex;gap:4px;align-items:center}
+.ig-top{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-weight:700;font-size:16px}
+.ig-top span{display:flex;gap:14px}
+.ig-prof{display:flex;gap:14px;align-items:center;padding:6px 14px}
+.ava{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),#FF8A3D,var(--red));flex:none}
+.ava img{width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid #fff}
+.stats{display:flex;gap:16px;font-size:12px;line-height:1.2}
+.stats b{display:block;font-size:15px}
+.bio{padding:6px 14px 0;font-size:12px;line-height:1.4}
+.bio .cat{color:#737373}
+.bio a{color:#00376B;font-weight:600;text-decoration:none}
+.ig-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 14px 6px}
+.ig-btns span{background:#EFEFEF;border-radius:8px;text-align:center;font-size:12px;font-weight:600;padding:7px 0}
+.ig-btns span:first-child{background:var(--blue);color:#fff}
+.hl{display:flex;gap:12px;padding:8px 14px 10px;overflow:hidden}
+.hl figure{margin:0;text-align:center;font-size:10.5px;flex:none;width:56px}
+.hl .ring{width:56px;height:56px;border-radius:50%;border:1.5px solid #D6D6D6;padding:3px}
+.hl .ring div{width:100%;height:100%;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.hl svg{width:24px;height:24px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #EFEFEF}
+.tabs span{display:grid;place-items:center;padding:8px 0}
+.tabs span:first-child{border-bottom:1.5px solid #111}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5px}
+/* post (scales with its own width via cqw) */
+.post{container-type:inline-size;aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--stone);color:#fff;isolation:isolate}
+.post>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.post .shade{position:absolute;inset:0;z-index:-1}
+.post:not(.cream):not(.solid) .ph{text-shadow:0 .4cqw 3cqw rgba(0,0,0,.35)}
+.nicon{width:24cqw;height:24cqw;border-radius:50%;background:#DF2122;color:#fff;display:grid;place-items:center;font:900 15cqw/1 Archivo,Inter,sans-serif;margin-top:9cqw;box-shadow:0 0 0 3cqw rgba(223,33,34,.12)}
+.pin{position:absolute;inset:0;display:flex;flex-direction:column;padding:7cqw}
+.ptag{align-self:flex-start;font:700 3.1cqw/1 Inter,sans-serif;background:var(--red);color:#fff;padding:1.8cqw 2.6cqw;border-radius:99px}
+.ph{font:850 9.4cqw/1.02 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.02em;margin-top:auto;text-wrap:balance}
+.ps{font:500 3.8cqw/1.35 Inter,sans-serif;margin-top:3cqw;opacity:.95;max-width:88%}
+.pfoot{display:flex;align-items:center;gap:2.4cqw;margin-top:5cqw;font:600 3cqw/1 Inter,sans-serif;opacity:.95}
+.pfoot img{width:7cqw;height:7cqw;border-radius:50%;background:#fff}
+.post.top .ph{margin-top:5cqw}
+.post.top .spacer{margin-top:auto}
+.post.solid{background:var(--red)}
+.post.cream{background:var(--stone);color:var(--ink)}
+.post.cream .pfoot img{background:#fff}
+.big{font:900 30cqw/.9 Archivo,sans-serif;font-stretch:118%;letter-spacing:-.04em}
+.stripe{position:absolute;left:0;right:0;height:4cqw;background:#fff}
+.steps{list-style:none;margin:6cqw 0 0;padding:0;display:grid;gap:4.4cqw}
+.steps li{display:grid;grid-template-columns:11cqw 1fr;gap:3.5cqw;align-items:center;font:600 4.6cqw/1.25 Inter,sans-serif}
+.steps b{display:grid;place-items:center;width:11cqw;height:11cqw;border-radius:50%;background:var(--red);color:#fff;font:800 5cqw/1 Archivo,sans-serif}
+.nums{display:grid;gap:6cqw;margin-top:auto}
+.nums div{border-top:.6cqw solid currentColor;padding-top:3cqw}
+.nums span{display:block;font:600 4cqw/1.3 Inter,sans-serif}
+/* sections */
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.units{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0 18px}
+.units div{aspect-ratio:4/5;border-radius:6px;display:grid;place-items:end start;padding:6px;font-size:11px;font-weight:600;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.find{display:grid;gap:18px;counter-reset:f}
+.find li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.find li::before{counter-increment:f;content:counter(f);width:44px;height:44px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font:800 18px Archivo;color:var(--red)}
+.find h3{font-size:18px;margin-bottom:4px}
+.find p{color:var(--mute)}
+.find{padding:0;margin:0}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+.stone{background:var(--stone)}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pill{background:#fff;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.pill .pc{font:850 40px/1 Archivo;font-stretch:115%;color:var(--red)}
+.pill p{color:var(--mute);font-size:15px}
+.pill .bar{height:8px;border-radius:9px;background:var(--stone);overflow:hidden;margin-top:auto}
+.pill .bar i{display:block;height:100%;background:var(--red)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--stone2);padding-top:28px}
+.rules b{display:block;font-family:Archivo;font-stretch:110%;font-size:17px;margin-bottom:4px}
+.rules p{font-size:15px;color:var(--mute)}
+/* posts gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.card{display:flex;flex-direction:column;gap:12px}
+.card .post{border-radius:14px;box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:600 12px Inter;border:0;background:none;padding:6px 10px;cursor:pointer;color:var(--mute);min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cap{font-size:14.5px;line-height:1.5}
+.cap .tags{color:#00376B}
+.ai{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.ai::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--stone2);flex:none}
+.ai.photo::before{background:#F2A23A}
+.ai.char::before{background:#6C8CFF}
+.ai.type::before{background:var(--red)}
+.carousel{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--stone);border-radius:24px;padding:clamp(18px,3vw,40px);margin-bottom:12px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:14px;scrollbar-width:none;box-shadow:0 0 0 1px var(--stone2),0 24px 40px -24px rgba(70,30,10,.45)}
+.track>.post{flex:0 0 100%;scroll-snap-align:start}
+.cnav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.cnav button,.rbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-size:18px;display:grid;place-items:center;color:var(--ink)}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--stone2)}
+.dots i.on{background:var(--red)}
+/* reels */
+.night{background:var(--night);color:#F6EEE7}
+.night .lead,.night .mute{color:#BFAFA6}
+.night .kicker{color:#FF6B5E}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.rcol{display:flex;flex-direction:column;gap:18px}
+.reel{container-type:inline-size;aspect-ratio:9/16;position:relative;overflow:hidden;background:#000;border-radius:24px;color:#fff;cursor:pointer}
+.phone .reel{border-radius:34px}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.scene.on{opacity:1}
+.scene img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+.reel.playing .scene.on img{animation:kb var(--d,4s) linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translateY(-1.5%)}}
+.rshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 26%,transparent 58%,rgba(0,0,0,.78))}
+.prog{position:absolute;top:4.5cqw;left:4cqw;right:4cqw;display:flex;gap:1.2cqw}
+.prog i{flex:1;height:.9cqw;background:rgba(255,255,255,.35);border-radius:2cqw;overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:#fff}
+.rtext{position:absolute;left:6cqw;right:16cqw;top:21cqw;font:850 8.6cqw/1.04 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.02em;text-shadow:0 .4cqw 2cqw rgba(0,0,0,.4);text-wrap:balance}
+.rtext em{font-style:normal;background:var(--red);padding:0 1.6cqw;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rsub{position:absolute;left:6cqw;right:18cqw;bottom:40cqw;font:600 4.3cqw/1.35 Inter,sans-serif}
+.rsub span{background:rgba(0,0,0,.62);padding:.6cqw 2cqw;border-radius:1.5cqw;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rfoot{position:absolute;left:5cqw;right:18cqw;bottom:6cqw;font:500 3.5cqw/1.35 Inter,sans-serif}
+.rfoot .who{display:flex;align-items:center;gap:2cqw;font-weight:700;margin-bottom:1.6cqw}
+.rfoot .who img{width:7.5cqw;height:7.5cqw;border-radius:50%;background:#fff}
+.rfoot .who em{font-style:normal;font-weight:600;border:1px solid #fff;border-radius:1.5cqw;padding:.4cqw 1.6cqw}
+.rside{position:absolute;right:3.5cqw;bottom:8cqw;display:grid;gap:5cqw;justify-items:center;font:600 3cqw Inter}
+.rside svg{width:7.5cqw;height:7.5cqw}
+.rplay{position:absolute;left:50%;top:50%;width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw;border-radius:50%;background:rgba(0,0,0,.45);border:.5cqw solid rgba(255,255,255,.85);display:grid;place-items:center;transition:opacity .2s}
+.reel.playing .rplay{opacity:0}
+.rplay svg{width:7cqw;height:7cqw;margin-left:1cqw}
+.rmute{position:absolute;top:8.5cqw;left:5cqw;width:9cqw;height:9cqw;border-radius:50%;border:0;background:rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer;padding:0}
+.rmute svg{width:5cqw;height:5cqw}
+.night .lang{border-color:#4A3A35}
+.night .lang button{color:#BFAFA6}
+.night .lang button[aria-pressed=true]{background:#fff;color:#111}
+.voice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:#BFAFA6;margin-top:10px}
+.badge{position:absolute;top:9cqw;right:5cqw;font:700 2.8cqw/1 Inter;background:rgba(255,255,255,.9);color:#111;padding:1.2cqw 2cqw;border-radius:99px}
+.wave{display:inline-flex;gap:.8cqw;align-items:end;height:4cqw;margin-left:1.5cqw}
+.wave i{width:.8cqw;background:#fff;height:30%;border-radius:1cqw}
+.reel.playing .wave i{animation:wv .7s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+@keyframes wv{to{height:100%}}
+.rinfo h3{font-size:22px;margin-bottom:6px}
+.rinfo .mute{font-size:15px}
+.script{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.script td{padding:8px 6px;border-top:1px solid #3A2C28;vertical-align:top}
+.script td:first-child{white-space:nowrap;color:#FF8B80;font-weight:600;width:1%;padding-left:0}
+.prod{font-size:13.5px;color:#BFAFA6;border-left:3px solid var(--red);padding-left:12px;margin-top:12px}
+.rcol{display:flex;flex-direction:column}.rcol .rinfo{flex:1;display:flex;flex-direction:column}.rcol .script{margin-bottom:22px}.rcol .prod{margin-top:auto;min-height:7.75em}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.idea{background:var(--night2);border-radius:16px;padding:18px 20px}
+.idea b{display:block;font-family:Archivo;font-stretch:110%;font-size:17px;margin-bottom:6px;color:#fff}
+.idea p{font-size:14.5px;color:#BFAFA6}
+.idea small{display:block;margin-top:10px;font-size:12.5px;color:#FF8B80;font-weight:600}
+/* cast */
+.cast{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cast>img{border-radius:24px;width:100%}
+.people{display:grid;gap:12px}
+.person{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:18px;padding:12px}
+.person img{width:84px;height:84px;border-radius:14px;object-fit:cover;object-position:50% 18%}
+.person h3{font-size:18px}
+.person p{font-size:14.5px;color:var(--mute)}
+.person .role{font-size:13px;font-weight:600;color:var(--red);margin-top:2px}
+.note{margin-top:22px;background:#fff;border-radius:16px;padding:16px 18px;font-size:14.5px;display:grid;grid-template-columns:28px 1fr;gap:12px}
+.note svg{width:28px;height:28px}
+/* highlights */
+.hls{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;text-align:center;font-size:14px;font-weight:600}
+.hls .ring{width:min(96px,100%);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;border:2px solid var(--line);padding:5px}
+.hls .ring div{width:100%;height:100%;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.hls svg{width:44%;height:44%}
+.storyrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,3vw,40px);margin-top:56px;align-items:center}
+.story{container-type:inline-size;aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;color:#fff;max-width:280px;width:100%;margin:0 auto}
+.story>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qbox{position:absolute;left:10cqw;right:10cqw;top:64%;background:#fff;color:#111;border-radius:6cqw;overflow:hidden;text-align:center;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25)}
+.qbox b{display:block;background:var(--red);color:#fff;font:800 6cqw/1.2 Archivo;font-stretch:108%;padding:5cqw 4cqw}
+.qbox span{display:block;padding:5cqw;font:500 4.6cqw Inter;color:#8E8E8E}
+.cd{position:absolute;left:8cqw;right:8cqw;bottom:16cqw;background:#fff;color:#111;border-radius:6cqw;padding:5cqw;text-align:center}
+.cd small{display:block;font:700 3.8cqw Inter;color:var(--red)}
+.cd b{display:block;font:850 8cqw/1.1 Archivo;font-stretch:108%;margin:1.5cqw 0}
+.cd .t{display:flex;justify-content:center;gap:3cqw;font:800 7.5cqw Archivo}
+.cd .t span{background:var(--stone);border-radius:2.5cqw;padding:1.5cqw 2.5cqw}
+.stag{position:absolute;top:8cqw;left:8cqw;font:700 4cqw Inter;display:flex;gap:2cqw;align-items:center}
+.stag img{width:9cqw;height:9cqw;border-radius:50%;background:#fff}
+.biobox{display:grid;gap:14px}
+.biobox div{border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.5}
+.biobox .old{background:var(--stone);color:var(--mute)}
+.biobox .new{background:var(--ink);color:#fff}
+.biobox small{display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:inherit;opacity:.8}
+/* calendar */
+.cal{width:100%;border-collapse:separate;border-spacing:6px;min-width:860px}
+.cal th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:0 4px 4px}
+.cal th:first-child{width:110px}
+.cal td{vertical-align:top;height:92px;background:#FBF7F1;border-radius:12px;padding:8px;font-size:12.5px}
+.cal td:first-child{background:none;font-weight:700;font-size:14px;padding-left:0}
+.cal td:first-child small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.chip{display:block;border-radius:8px;padding:6px 8px;line-height:1.3;color:#fff;font-weight:600}
+.chip small{display:block;font-weight:500;opacity:.85;font-size:11.5px}
+.k-adm{background:var(--red)}.k-life{background:#C27A1E}.k-ppl{background:#3E5BD8}.k-evt{background:#2F7D6B}.k-id{background:#1B1513}
+.calnote{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px}
+.calnote span{display:inline-flex;gap:8px;align-items:center}
+.calnote i{width:14px;height:14px;border-radius:4px}
+/* pilot */
+.pilot{background:var(--stone);color:var(--ink)}
+.pilot .lead{color:var(--mute)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.pbox h3{margin-bottom:12px}
+.pbox ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15.5px}
+.road{margin-top:20px}.road .rm{font:700 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:44px;align-items:center;border-top:1px solid var(--stone2);padding-top:32px}
+.why p{font-size:17px}
+footer{background:var(--night);color:#BFAFA6;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px}
+footer b{color:#fff}
+footer a{color:#FFB4AC}
+@media(max-width:1060px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .txt{grid-column:1/-1}.pillars{grid-template-columns:repeat(3,minmax(0,1fr))}.hls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.nav{position:static}.links{display:none}.nav .navcta{margin-left:auto}.sec-head,.audit,.cast,.why,footer .wrap{grid-template-columns:minmax(0,1fr)}.sec-head .lead{justify-self:start}.gal,.reels,.ideas,.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.carousel{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.storyrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.storyrow .biobox{grid-column:1/-1}}
+@media(max-width:600px){.hero .wrap,.gal,.reels,.ideas,.pgrid,.rules,.pillars{grid-template-columns:minmax(0,1fr)}.pillars{gap:10px}.links{display:none}.units{grid-template-columns:repeat(4,minmax(0,1fr))}.storyrow{grid-template-columns:minmax(0,1fr)}.phone{max-width:320px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel.playing .scene.on img,.reel.playing .wave i{animation:none}.scene{transition:none}}
+
+/* Instagram demo (simulator) */
+.replies{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:40px}
+.chat{background:#fff;border:1px solid var(--line);border-radius:28px;padding:18px 18px 8px;box-shadow:0 30px 60px -32px rgba(60,0,0,.35)}
+.chat .ch{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:14px;font-size:15px}
+.chat .ch img{width:36px;height:36px;border-radius:50%;border:1px solid var(--line)}
+.chat .ch small{display:block;font-size:12px;color:var(--mute)}
+.chat .trig{background:var(--stone);border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.45;margin:0 0 14px;color:#1B1513}
+.chat .trig b{color:var(--red)}
+.msg{max-width:84%;width:fit-content;padding:10px 14px;border-radius:20px;font-size:14.5px;line-height:1.45;margin:6px 0}
+.msg.in{background:#EFEFEF;color:#111;border-bottom-left-radius:6px}
+.msg.out{background:var(--red);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.mtag{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);margin:2px 4px 14px}
+.mtag i{width:8px;height:8px;border-radius:50%;background:#2F7D6B}
+.mtag.hand i{background:#C27A1E}
+.rpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rpt{background:var(--stone);border-radius:20px;padding:22px 22px 24px}
+.rpt span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;margin-bottom:14px}
+.rpt h3{font-size:19px;margin:0 0 8px}
+.rpt p{font-size:15px;line-height:1.55;color:var(--mute);margin:0}
+@media(max-width:900px){.replies{grid-template-columns:minmax(0,1fr)}.chat{max-width:460px}}
+@media(max-width:600px){.rpts{grid-template-columns:minmax(0,1fr)}}
+.pstrip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.pth{position:relative;padding:0;border:0;background:#eee;cursor:pointer;border-radius:12px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 12px 26px -16px rgba(60,0,0,.5);transition:transform .2s,box-shadow .2s}
+.pth:hover,.pth:focus-visible{transform:translateY(-4px);box-shadow:0 18px 30px -16px rgba(60,0,0,.55)}
+.pth:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pth img{width:100%;height:100%;object-fit:cover;display:block}
+.pth .pc{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;font:600 10px Inter;padding:2px 6px;border-radius:99px}
+.pth .d{position:absolute;left:6px;bottom:6px;width:11px;height:11px;border-radius:50%;border:2px solid #fff}
+.pth .d.photo{background:#F2A23A}.pth .d.char{background:#6C8CFF}.pth .d.type{background:var(--red)}
+#posts .src{margin-top:20px}
+details.scr{margin-top:14px}
+details.scr summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#FF8B80;padding:8px 14px;border:1px solid #3A2C28;border-radius:999px}
+details.scr summary::-webkit-details-marker{display:none}
+details.scr summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+details.scr[open] summary::after{transform:rotate(-135deg) translate(-1px,-1px)}
+.rcol .prod{min-height:0}
+.road{grid-template-columns:repeat(2,minmax(0,1fr))}
+.storyrow{grid-template-columns:minmax(0,1fr);margin-top:44px}
+.storyrow .biobox{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:980px}
+.storyrow .biobox .src{grid-column:1/-1}
+@media(max-width:900px){.pstrip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.pstrip{grid-template-columns:repeat(3,minmax(0,1fr))}.storyrow .biobox{grid-template-columns:minmax(0,1fr)}}
+.lsw{flex:none;display:flex;background:#F1EBE6;border-radius:999px;padding:3px;margin-left:8px}
+.lsw button{border:0;background:none;font:700 13px Inter;letter-spacing:.04em;color:var(--mute);padding:0 12px;min-height:34px;border-radius:999px;cursor:pointer}
+html:lang(tr) .links a{padding:10px 7px}
+@media(max-width:900px){.lsw{margin-left:auto}}
+@media(max-width:600px){.nav .navcta{display:none}}
+.lsw button[aria-pressed="true"]{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.lsw button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.navcta{flex:none;margin-left:8px;background:var(--red);color:#fff;border:0;border-radius:999px;font:600 14px Inter;padding:0 18px;min-height:40px;cursor:pointer}
+.btn.demo{background:#fff;color:var(--red);font-size:17px;min-height:56px;padding:0 28px;box-shadow:0 10px 24px -10px rgba(60,0,0,.6)}
+.tapme{display:block;text-decoration:none;color:inherit;position:relative;cursor:pointer;border:0;background:none;padding:0;width:100%}
+.tapme .pulse{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 13px Inter;padding:9px 16px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.rvid{width:100%;aspect-ratio:9/16;border-radius:24px;background:#000;display:block;object-fit:cover}
+.phone .rvid{border-radius:34px}
+.snd{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font:600 13px Inter;padding:8px 14px;border-radius:99px;border:0;cursor:pointer;white-space:nowrap}
+.demo-band{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.demo-band p{color:#CDBFB7;margin-top:8px}
+#sim{position:fixed;inset:0;z-index:100;background:#120D0C;display:none;align-items:center;justify-content:center;gap:48px;padding:20px}
+#sim.open{display:flex}
+body.lock{overflow:hidden}
+.sim-side{color:#F3E9E3;max-width:300px}
+.sim-side h2{font-size:34px}
+.sim-side ul{padding-left:18px;margin:18px 0 24px;display:grid;gap:8px;color:#CDBFB7}
+.sim-side .note2{font-size:13px;color:#9C8D85;margin-top:18px}
+.sim-back{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:1.5px solid #fff;background:none;color:#fff;font:600 15px Inter;cursor:pointer}
+.sim-phone{width:min(390px,100%);height:min(844px,calc(100svh - 40px));border-radius:50px;background:#000;padding:10px;box-shadow:0 0 0 1.5px #3a2d2a inset,0 40px 80px -30px rgba(0,0,0,.8);flex:none}
+.sim-scr{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;overflow:clip;background:#fff;color:#111;font:14px/1.4 Inter,system-ui,sans-serif}
+.view{position:absolute;inset:0;background:#fff;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.sub{transform:translateX(105%);transition:transform .28s ease;z-index:2}
+.view.sub.on{transform:none}
+.view.dark{background:#000;color:#fff}
+.sbar2{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 2px;font-size:13px;font-weight:600}
+.top2{display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:700;font-size:17px;position:sticky;top:0;background:inherit;z-index:3}
+.top2 .sp{margin-left:auto;display:flex;gap:16px}
+.ib{border:0;background:none;padding:6px;cursor:pointer;color:inherit;display:grid;place-items:center;min-width:36px;min-height:36px}
+.ib svg{width:24px;height:24px}
+.p2{display:flex;gap:18px;align-items:center;padding:6px 16px}
+.p2 .ava{width:86px;height:86px;cursor:pointer;border:0}
+.st2{display:flex;gap:22px;font-size:13px}
+.st2 b{display:block;font-size:17px}
+.bio2{padding:8px 16px 0;font-size:13.5px;line-height:1.4}
+.bio2 .cat{color:#737373}
+.bio2 a{color:#00376B;font-weight:600;text-decoration:none}
+.btn2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:12px 16px 4px}
+.btn2 button{border:0;border-radius:8px;background:#EFEFEF;font:600 13.5px Inter;padding:8px 0;cursor:pointer;color:#111}
+.btn2 button.fol{background:var(--blue);color:#fff}
+.btn2 button.fol.on{background:#EFEFEF;color:#111}
+.hl2{display:flex;gap:14px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
+.hl2 button{flex:none;width:64px;border:0;background:none;padding:0;font:12px Inter;color:#111;cursor:pointer;text-align:center}
+.hl2 .ring{width:64px;height:64px;border-radius:50%;border:1.5px solid #D6D6D6;padding:3px;margin-bottom:4px}
+.hl2 .ring div{width:100%;height:100%;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.hl2 svg{width:26px;height:26px}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #EFEFEF;position:sticky;top:44px;background:#fff;z-index:2}
+.tabs2 button{border:0;background:none;padding:10px 0;border-bottom:1.5px solid transparent;cursor:pointer;display:grid;place-items:center;color:#999}
+.tabs2 button[aria-selected=true]{border-color:#111;color:#111}
+.tabs2 svg{width:22px;height:22px}
+.g2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-bottom:64px}
+.g2 button{border:0;padding:0;position:relative;cursor:pointer;background:#eee;display:block}
+.g2 img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.g2.reels2 img{aspect-ratio:9/16}
+.g2 .mk{position:absolute;top:6px;right:6px;width:18px;height:18px}
+.bnav{position:sticky;bottom:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #EFEFEF;padding:8px 0 14px;z-index:3}
+.fp{border-bottom:1px solid #F2F2F2;padding-bottom:12px}
+.fh{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;font-size:13.5px}
+.fh img{width:34px;height:34px;border-radius:50%;border:1px solid #eee}
+.fh small{display:block;font-weight:400;color:#737373;font-size:12px}
+.fm{position:relative}
+.fm .trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.fm .trk::-webkit-scrollbar{display:none}
+.fm .trk img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;display:block}
+.fm .cnt{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
+.fm .bigh{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s,transform .25s}
+.fm .bigh.go{opacity:1;transform:scale(1)}
+.fa{display:flex;align-items:center;gap:6px;padding:6px 8px 0}
+.fa .dt{display:flex;gap:4px;margin:0 auto;padding-right:84px}
+.fa .dt i{width:6px;height:6px;border-radius:50%;background:#D0D0D0}
+.fa .dt i.on{background:var(--blue)}
+.fa .sv{margin-left:auto}
+.liked svg path{fill:#ED4956;stroke:#ED4956}
+.saved svg path{fill:#111}
+.fc{padding:4px 14px 0;font-size:13.5px;line-height:1.45}
+.fc .tg{color:#00376B}
+.fc button{border:0;background:none;padding:6px 0 0;font:12.5px Inter;color:#737373;cursor:pointer;display:block}
+.fc .dte{color:#737373;font-size:11.5px;margin-top:4px}
+.rvw{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.rvw::-webkit-scrollbar{display:none}
+.rv{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;background:#000}
+.rv video{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:600px) and (max-aspect-ratio:9/16){.rv video{object-fit:contain}}
+.rv .cap3{position:absolute;left:14px;right:70px;bottom:22px;font-size:13.5px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rv .cap3 .ct{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+.rv:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.rv .cap3,.rv .side{z-index:1}
+.rv .cap3 .who{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.rv .cap3 .who img{width:30px;height:30px;border-radius:50%;background:#fff}
+.rv .cap3 .who span{border:1px solid #fff;border-radius:6px;padding:1px 8px;font-weight:600;font-size:12px}
+.rv .side{position:absolute;right:8px;bottom:26px;display:grid;gap:14px;justify-items:center}
+.rv .side .ib{color:#fff}
+.rv .side .ib svg{width:28px;height:28px}
+.rv .pz{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.rv.paused .pz{opacity:1}
+.rtop{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;gap:8px;padding:24px 10px 14px;color:#fff;font-weight:700;font-size:18px;background:linear-gradient(rgba(0,0,0,.4),transparent)}
+.rtop .ib:last-child{margin-left:auto}
+.sv2{position:absolute;inset:0;background:#000;color:#fff;z-index:6;display:none}
+.sv2.on{display:block}
+.sv2 .bars{position:absolute;top:10px;left:8px;right:8px;display:flex;gap:3px;z-index:3}
+.sv2 .bars i{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.sv2 .bars b{display:block;height:100%;width:0;background:#fff}
+.sv2 .sh{position:absolute;top:20px;left:10px;right:6px;display:flex;align-items:center;gap:8px;z-index:3;font-weight:600;font-size:13.5px}
+.sv2 .sh img{width:32px;height:32px;border-radius:50%;background:#fff}
+.sv2 .sh small{color:#ddd;font-weight:400}
+.sv2 .sh .ib{margin-left:auto;color:#fff}
+.sv2 .simg{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#4a1d1b,#120808)}
+.sv2 .simg img{width:100%;height:100%;object-fit:contain}
+.sv2 .simg img.full{object-fit:cover}
+.sv2 .zl,.sv2 .zr{position:absolute;top:70px;bottom:0;width:35%;z-index:2;border:0;background:none;cursor:pointer}
+.sv2 .zl{left:0}.sv2 .zr{right:0;width:65%}
+.demo-tag{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:10.5px;color:#9a9a9a;z-index:7;pointer-events:none;white-space:nowrap}
+@media(max-width:860px){.sim-side{display:none}}
+@media(max-width:600px){#sim{padding:0}.sim-phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}.sim-scr{border-radius:0}.demo-band{grid-template-columns:minmax(0,1fr)}}
+/* scroll tour (model B) */
+.tour{position:relative;height:560vh;background:radial-gradient(ellipse at 50% 40%,#2a1714,#100b0a 70%);color:#fff}
+.tour-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;perspective:1500px;padding-top:56px;box-sizing:border-box}
+.tour-head{position:absolute;top:72px;left:0;right:0;text-align:center;font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:#FF8B80;transition:opacity .4s}
+.tphone{position:relative;width:min(300px,58vw,calc((100svh - 200px)*.4615));aspect-ratio:9/19.5;border-radius:46px;padding:9px;background:linear-gradient(145deg,#3a3230,#0c0909 40%,#1d1817 70%,#4a3d3a);box-shadow:0 0 0 1.5px #5a4a46 inset,0 0 0 4px #151010,0 0 0 5px #6a5853,30px 60px 100px -30px rgba(0,0,0,.95),0 0 120px -20px rgba(223,33,34,.35);transform-style:preserve-3d;z-index:2}
+.tphone:before{content:"";position:absolute;left:-8px;top:22%;width:4px;height:14%;border-radius:2px;background:#4a3d3a}
+.tphone:after{content:"";position:absolute;right:-8px;top:28%;width:4px;height:11%;border-radius:2px;background:#4a3d3a}
+.tscr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff;color:#111;font:10px/1.35 Inter,system-ui,sans-serif}
+.tscr .isl{position:absolute;top:8px;left:50%;width:30%;height:18px;margin-left:-15%;background:#000;border-radius:12px;z-index:5}
+.ts{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;background:#fff}
+.ts.on{opacity:1}
+.tp-h{display:flex;align-items:center;gap:10px;padding:38px 12px 6px}
+.tp-h img{width:52px;height:52px;border-radius:50%;border:1px solid #eee}
+.tp-h b{display:block;font-size:11.5px}
+.tp-st{display:flex;gap:12px;margin-top:4px}.tp-st span b{display:inline;font-size:11px;margin-right:2px}
+.tp-bio{padding:0 12px 8px;font-size:9.5px;color:#222}
+.tp-btn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:0 12px 8px}.tp-btn i{font-style:normal;text-align:center;background:#EFEFEF;border-radius:6px;padding:5px 0;font-weight:600;font-size:9.5px}.tp-btn i:first-child{background:var(--blue);color:#fff}
+.tp-hl{display:flex;gap:8px;padding:2px 12px 10px}.tp-hl i{width:34px;height:34px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px #ddd;flex:none}
+.tp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px}.tp-g img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.tc-h{display:flex;align-items:center;gap:7px;padding:36px 10px 7px;font-weight:600}.tc-h img{width:24px;height:24px;border-radius:50%;border:1px solid #eee}
+.tcar{display:flex;will-change:transform}.tcar img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.tc-w{position:relative;overflow:hidden}
+.tc-n{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;font-size:9px;font-weight:600;padding:2px 7px;border-radius:99px}
+.tc-d{display:flex;gap:3px;justify-content:center;padding:8px 0}.tc-d i{width:5px;height:5px;border-radius:50%;background:#ccc}.tc-d i.on{background:var(--blue)}
+.tc-c{padding:0 10px;font-size:9.5px}
+.ts video,.ts .tst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.ts video{object-fit:contain}
+.tsb{position:absolute;top:30px;left:8px;right:8px;display:flex;gap:3px;z-index:2}.tsb i{flex:1;height:2px;background:rgba(255,255,255,.4);border-radius:2px;overflow:hidden}.tsb b{display:block;height:100%;width:0;background:#fff}
+.tend{position:absolute;inset:0;background:linear-gradient(160deg,var(--red),#8E0F14);color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
+.tend img{width:64px;height:64px;border-radius:50%;background:#fff;margin:0 auto 12px}
+.tend b{display:block;font:800 17px/1.15 Archivo,Inter;margin-bottom:6px}
+.tour-cap{position:absolute;top:50%;left:max(5vw,24px);width:min(360px,30vw);transform:translateY(calc(-50% + 24px));opacity:0;transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.tour-cap.r{left:auto;right:max(5vw,24px)}
+.tour-cap.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.tour-cap .n{font:700 13px Inter;color:#FF8B80;margin-bottom:8px}
+.tour-cap h3{font:800 clamp(26px,3vw,40px)/1.08 Archivo,Inter;margin:0 0 12px}
+.tour-cap p{color:#D9CCC5;font-size:16px;line-height:1.5}
+.tour-cta{position:absolute;left:50%;bottom:9vh;transform:translate(-50%,20px);opacity:0;transition:opacity .4s,transform .4s;z-index:5;pointer-events:none;text-align:center}
+.tour-cta.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.tour-cta .btn{background:#fff;color:var(--red);border-color:#fff;font-size:18px;min-height:58px;padding:0 30px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.tour-dots{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:4}.tour-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .3s,transform .3s}.tour-dots i.on{background:#fff;transform:scale(1.4)}
+@media(max-width:860px){.tour-cap,.tour-cap.r{left:16px;right:16px;width:auto;top:auto;bottom:18px;transform:translateY(16px);text-align:center;background:rgba(16,11,10,.82);backdrop-filter:blur(8px);padding:14px 16px;border-radius:16px}.tour-cap.on{transform:none}.tour-cap h3{font-size:22px;margin-bottom:6px}.tour-cap p{font-size:14px}.tphone{width:min(250px,56vw,calc((100svh - 260px)*.4615));margin-bottom:120px}.tour-dots{display:none}}
+@media(prefers-reduced-motion:reduce){.tour{height:auto}.tour-stage{position:relative;height:auto;padding:60px 0}}
+.g2[hidden]{display:none}
+/* carousel arrows + drag */
+.fm .trk{cursor:grab;user-select:none;-webkit-user-select:none}
+.fm .trk img{-webkit-user-drag:none;pointer-events:none}
+.car-a{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#111;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2;transition:opacity .2s}
+.car-a svg{width:16px;height:16px}
+.car-a.l{left:10px}.car-a.r{right:10px}
+.car-a[hidden]{display:none}
+.track{cursor:grab;user-select:none;-webkit-user-select:none}
+/* 3D phone */
+#sim{perspective:1800px}
+.sim-phone{position:relative;background:linear-gradient(145deg,#2b2524,#0c0909 40%,#1d1817 70%,#3a3230);transform:rotateY(var(--ry,-10deg)) rotateX(var(--rx,4deg));transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease;view-transition-name:phone;box-shadow:0 0 0 1.5px #4a3d3a inset,0 0 0 4px #151010,0 0 0 5px #5a4a46,30px 50px 90px -30px rgba(0,0,0,.9),-10px 20px 60px -30px rgba(255,90,70,.18)}
+.sim-phone:before,.sim-phone:after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#5a4a46,#2a2220)}
+.sim-phone:before{left:-8px;top:150px;height:120px;box-shadow:0 -60px 0 -0px #3a302d}
+.sim-phone:after{right:-8px;top:200px;height:90px}
+.sim-phone.flat{--ry:0deg;--rx:0deg}
+#sim.intro .sim-phone{transform:rotateY(-35deg) rotateX(12deg) translateZ(-300px) scale(.85);opacity:.2}
+.sim-phone{opacity:1}
+::view-transition-group(phone){animation-duration:.7s;animation-timing-function:cubic-bezier(.22,.9,.25,1)}
+::view-transition-old(phone){animation:vtOut .35s ease both}
+::view-transition-new(phone){animation:vtIn .55s ease both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}
+.ph-exp{position:absolute;right:-62px;top:44px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+.ph-exp:hover{transform:scale(1.08)}
+.ph-exp svg{width:20px;height:20px}
+.ph-exp span{position:absolute;left:54px;white-space:nowrap;background:#fff;color:#111;font:600 12.5px Inter;padding:6px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.ph-exp:hover span{opacity:1}
+#sim.full .ph-exp{display:none}
+@media(max-width:860px){.ph-exp{display:none}}
+.fs-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:0;background:#fff;color:#111;font:600 15px Inter;cursor:pointer;margin:0 10px 10px 0}
+.fs-btn svg{width:18px;height:18px}
+.fs-exit{position:fixed;top:14px;right:14px;z-index:120;display:none;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:99px;border:0;background:#111;color:#fff;font:600 14px Inter;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.fs-exit svg{width:16px;height:16px}
+/* full screen view */
+#sim.full{padding:0;gap:0}
+#sim.full .sim-side{display:none}
+#sim.full .sim-phone{width:100vw;height:100svh;border-radius:0;padding:0;transform:none;box-shadow:none;background:#fff}
+#sim.full .sim-phone:before,#sim.full .sim-phone:after{display:none}
+#sim.full .sim-scr{border-radius:0;font-size:15px}
+#sim.full .fs-exit{display:inline-flex}
+#sim.full .sbar2{display:none}
+#sim.full #vProf>*{max-width:760px;margin-left:auto;margin-right:auto}
+#sim.full #vFeed>*{max-width:min(600px,calc((100svh - 190px)*.8));margin-left:auto;margin-right:auto}
+#sim.full .top2{border-bottom:1px solid #f0f0f0}
+#sim.full #vProf,#sim.full #vFeed{background:#fff}
+#sim.full .rv{max-width:calc(100svh*9/16);margin:0 auto}
+#sim.full .rv video{object-fit:contain}
+#sim.full .sv2{left:50%;right:auto;width:min(100%,calc(100svh*9/16));transform:translateX(-50%);box-shadow:0 0 0 100vmax #0b0707}
+#sim.full .rtop{max-width:calc(100svh*9/16);margin:0 auto}
+@media(max-width:860px){.fs-btn{display:none}}
+@media(max-width:600px){.sim-phone,#sim.intro .sim-phone{transform:none;opacity:1;box-shadow:none;background:#000}.sim-phone:before,.sim-phone:after{display:none}}
+@media(prefers-reduced-motion:reduce){.sim-phone{transition:none}}
+#vProf{z-index:1}
+.ava.seen{background:#D6D6D6}
+.made{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px 36px;background:#fff;color:#1c1414;border-radius:20px;padding:30px 34px;margin-top:36px;border:1px solid var(--line)}.made .mk{font:800 13px/1.35 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:4px 0 0}.made h3{font-size:22px;margin:0 0 10px;color:#1c1414}.made p{font-size:16px;line-height:1.6;color:#3d3232;margin:0}.made p+p{margin-top:12px}@media(max-width:700px){.made{grid-template-columns:minmax(0,1fr);padding:24px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="Rauf Denktaş University logo">RDU · Instagram demo</a>
+  <div class="links">
+    <a href="#audit">Today</a><a href="#strategy">Strategy</a><a href="#posts">Posts</a><a href="#reels">Reels</a><a href="#replies">Replies</a><a href="#plan">Plan</a><a href="#pilot">Pilot</a>
+  </div>
+  <div class="lsw" role="group" aria-label="Page language"><button type="button" data-ui="en" aria-pressed="true" lang="en">EN</button><button type="button" data-ui="tr" aria-pressed="false" lang="tr">TR</button></div>
+  <button type="button" class="navcta" data-opendemo>Open Instagram demo</button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="txt">
+    <p class="kicker" style="color:#FFD3CD">Content demo for @raufdenktasuniv</p>
+    <h1>Rauf Denktaş University, made for the Instagram generation.</h1>
+    <p class="lead">A ready-to-post demo: a redesigned profile, nine feed posts, three reels you can play, a cast of animated student guides, custom highlight icons and a four-week plan, all built around what makes RDU different: up to 80% scholarships and a campus inside the walls of old Nicosia.</p>
+    <div class="btns"><a class="btn demo" href="#demo" data-opendemo>Open the Instagram demo &#8594;</a><a class="btn" href="#posts">See the posts</a></div>
+    <div class="facts"><span><b>9</b>feed posts</span><span><b>3</b>playable reels</span><span><b>8</b>highlight icons</span><span><b>4</b>weeks planned</span></div>
+    <p class="by">Prepared by <b>Saghar Mohammadzadeh</b>, a Software Engineering student at RDU. I built this page for this proposal, using AI as my design and coding assistant.</p>
+  </div>
+  <div class="tapme" data-opendemo role="button" tabindex="0" aria-label="Open the Instagram demo"><div class="phone" aria-hidden="true"><div class="screen">
+    <div class="sbar"><span>9:41</span><span class="island"></span><span class="ic"><svg width="16" height="11" viewBox="0 0 16 11"><path d="M1 10h2V7H1zm4 0h2V5H5zm4 0h2V3H9zm4 0h2V1h-2z" fill="#111"/></svg><svg width="22" height="11" viewBox="0 0 22 11"><rect x=".5" y=".5" width="19" height="10" rx="3" fill="none" stroke="#111"/><rect x="2" y="2" width="14" height="7" rx="1.5" fill="#111"/></svg></span></div>
+    <div class="ig-top">raufdenktasuniv<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+    <div class="ig-prof"><div class="ava"><img src="img/logo.png" alt=""></div><div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Rauf Denktaş University</div><div class="stats"><span><b>4,421</b>followers</span><span><b>0</b>following</span></div></div></div>
+    <div class="bio"><span class="cat">College &amp; university</span><br>19 programmes inside the historic walls of Nicosia<br>Up to 80% scholarship, no separate application<br>Apply now: <a href="https://apply.rdu.edu.tr">apply.rdu.edu.tr</a></div>
+    <div class="ig-btns"><span>Follow</span><span>Message</span><span>Apply</span></div>
+    <div class="hl" id="hlMini"></div>
+    <div class="tabs"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 19c1-3 9-3 10 0"/></svg></span></div>
+    <div class="grid9" id="grid9"></div>
+  </div></div><span class="pulse">Tap to try it</span></div>
+  <div class="phone" aria-label="Reel preview"><div class="screen" style="background:#000;position:relative"><video class="rvid hv" src="video/reel-3-pov-city-walls.mp4" poster="video/reel-3-pov-city-walls-poster.jpg" autoplay muted loop playsinline></video><button type="button" class="snd">Tap for sound</button></div></div>
+</div></header>
+<section class="tour" id="tour" aria-label="Scroll tour of the new Instagram">
+<div class="tour-stage">
+  <p class="tour-head" id="tourHead">Scroll to explore &#8595;</p>
+  <div class="tour-cap on" data-s="0"><p class="n">01 · Profile</p><h3>A profile that explains RDU in three seconds.</h3><p>Clear bio, an apply link, branded highlight icons and a grid that looks like one brand.</p></div>
+  <div class="tour-cap r" data-s="1"><p class="n">02 · Carousel posts</p><h3>Posts people swipe through.</h3><p>Five slides that answer one real question students ask: is the 80% scholarship real?</p></div>
+  <div class="tour-cap" data-s="2"><p class="n">03 · Reels</p><h3>Reels with a voice.</h3><p>English voice, Turkish subtitles and animated student guides whose lips move as they talk. No film crew needed.</p></div>
+  <div class="tour-cap r" data-s="3"><p class="n">04 · Stories</p><h3>Stories that start conversations.</h3><p>Questions, countdowns and polls keep followers talking to RDU every day.</p></div>
+  <div class="tour-cap" data-s="4"><p class="n">05 · Your turn</p><h3>Now try the real thing.</h3><p>Tap posts, swipe, play reels with sound and open stories.</p></div>
+  <div class="tphone" id="tphone"><div class="tscr"><span class="isl"></span>
+    <div class="ts on" data-s="0"><div class="tp-h"><img src="img/logo.png" alt=""><div><b>raufdenktasuniv</b><div class="tp-st"><span><b>9</b>posts</span><span><b>4,421</b>followers</span></div></div></div><div class="tp-bio"><b>Rauf Denktaş University</b><br>19 programmes inside the historic walls of Nicosia<br>Up to 80% scholarship · apply.rdu.edu.tr</div><div class="tp-btn"><i>Follow</i><i>Message</i><i>Apply</i></div><div class="tp-hl"><i></i><i></i><i></i><i></i><i></i></div><div class="tp-g"><img src="sim/post-01-scholarship-slide1.jpg" alt=""><img src="sim/post-02.jpg" alt="" loading="lazy"><img src="sim/post-03.jpg" alt="" loading="lazy"><img src="sim/post-04.jpg" alt="" loading="lazy"><img src="sim/post-05.jpg" alt="" loading="lazy"><img src="sim/post-06.jpg" alt="" loading="lazy"><img src="sim/post-07.jpg" alt="" loading="lazy"><img src="sim/post-08.jpg" alt="" loading="lazy"><img src="sim/post-09.jpg" alt="" loading="lazy"></div></div>
+    <div class="ts" data-s="1"><div class="tc-h"><img src="img/logo.png" alt="">raufdenktasuniv</div><div class="tc-w"><div class="tcar" id="tcar"><img src="sim/post-01-scholarship-slide1.jpg" alt="" loading="lazy"><img src="sim/post-01-scholarship-slide2.jpg" alt="" loading="lazy"><img src="sim/post-01-scholarship-slide3.jpg" alt="" loading="lazy"><img src="sim/post-01-scholarship-slide4.jpg" alt="" loading="lazy"><img src="sim/post-01-scholarship-slide5.jpg" alt="" loading="lazy"></div><span class="tc-n" id="tcn">1/5</span></div><div class="tc-d" id="tcd"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="tc-c"><b>raufdenktasuniv</b> Yes, it is real. Up to 80% off tuition, no separate application.</div></div>
+    <div class="ts" data-s="2"><video id="tvid" src="video/reel-1-ask-ela.mp4" poster="video/reel-1-ask-ela-poster.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="ts" data-s="3"><img class="tst" src="sim/story-01-ask-ela.jpg" alt=""><div class="tsb"><i><b id="tsbar"></b></i><i><b></b></i></div></div>
+    <div class="ts" data-s="4"><div class="tend"><div><img src="img/logo.png" alt=""><b>@raufdenktasuniv</b>The new Instagram is ready.</div></div></div>
+  </div></div>
+  <div class="tour-cta" id="tourCta"><button type="button" class="btn" data-opendemo data-full>Open the live demo &#8594;</button></div>
+  <div class="tour-dots" id="tourDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+</div>
+</section>
+
+
+<section class="band" id="audit"><div class="wrap audit">
+  <div>
+    <p class="kicker">Where the account is today</p>
+    <h2>The account posts often. The posts rarely tell students why to choose RDU.</h2>
+    <p class="lead" style="margin-top:16px">The last 12 posts on @raufdenktasuniv (26 Oct to 1 Dec 2026), sorted by what they are about:</p>
+    <div class="units" id="units" role="img" aria-label="12 recent posts: 5 national days, 4 events, 2 recruitment, 1 student support"></div>
+    <div class="legend" id="legend"></div>
+    <p class="src">Source: public profile, viewed 5 Dec 2026. 4,421 followers, 0 following, 4 story highlights.</p>
+  </div>
+  <ol class="find">
+    <li><div><h3>Active, about three posts a week</h3><p>The habit is already there. The opportunity is in what those posts say and how they look.</p></div></li>
+    <li><div><h3>None of the 12 explains the scholarship, a programme or how to apply</h3><p>The strongest facts on rdu.edu.tr (up to 80% for undergraduates, 50% for graduates, no separate application, 19 programmes) never reach the feed.</p></div></li>
+    <li><div><h3>Mostly posters, few people</h3><p>Event and national-day posters lead. Only one recent post centres a student. Of the four recent reels, two are commemorative videos and one shows a student.</p></div></li>
+    <li><div><h3>Mixed languages and styles</h3><p>Turkish, English and Russian appear without a pattern, and every post uses a different template. A prospective student from abroad can't tell at a glance what RDU is.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band stone" id="strategy"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Strategy</p><h2>Five content pillars, one look, two languages.</h2></div><p class="lead">Every post answers a question a future student actually asks. National days and announcements all stay, in the new design, while the university itself leads the feed.</p></div>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band" id="posts"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Feed posts</p><h2>Nine posts, ready to publish.</h2></div><p class="lead">Every post comes with its caption in English and Turkish. Tap one to open it in the Instagram demo, where you can swipe the carousel and read both captions.</p></div>
+  <div class="pstrip" id="pstrip"></div>
+  <p class="src" style="margin-top:28px">Image key: <span class="ai photo" style="display:inline-flex">photorealistic AI reference, to be replaced with real RDU photos</span> · <span class="ai char" style="display:inline-flex">AI character art</span> · <span class="ai type" style="display:inline-flex">pure design, no AI</span></p>
+</div></section>
+
+<section class="band night" id="reels"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Reels</p><h2>Three reels you can play, no film crew needed.</h2></div><p class="lead">Real MP4 videos, ready to upload: English voice, Turkish subtitles, no film crew. Press play. Each comes with its shot-by-shot script.</p></div>
+  <div class="reels" id="reelsGrid"></div>
+</div></section>
+
+<section class="band stone" id="cast"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">The cast</p><h2>Ela, Tobi and Arash: three students, three countries, one walled city.</h2></div><p class="lead">A recurring animated cast gives RDU a face that is consistent from post to post and can explain things on camera at any time. They complement real students, never replace them.</p></div>
+  <div class="cast">
+    <img src="img/01-cast.jpg" alt="Ela, Tobi and Arash, three animated students, standing in a sunny old street of walled Nicosia" loading="lazy">
+    <div>
+      <div class="people" id="people"></div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="#DF2122" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><p><b>Honesty rule.</b> The characters are always labelled "AI character" in the caption and are never presented as real students. Testimonials and student stories only ever come from real people, with their consent.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="highlights"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Highlights, stories and bio</p><h2>A profile that answers the first questions before anyone asks.</h2></div><p class="lead">Eight custom highlight icons, drawn as one set. Today's four highlights become eight that cover the full student journey.</p></div>
+  <div class="hls" id="hlBig"></div>
+  <div class="storyrow">
+    <div class="biobox">
+      <div class="old"><small>Bio today</small>Rauf Denktaş University<br>Official Account of RDU<br>rdu.edu.tr</div>
+      <div class="new"><small>Proposed bio</small>Rauf Denktaş University · College &amp; university<br>19 programmes inside the historic walls of Nicosia<br>Up to 80% scholarship, no separate application<br>Apply now: apply.rdu.edu.tr</div>
+      <p class="src" style="margin:0">Story templates, like Ela’s weekly question box and event countdowns, are in the Instagram demo: tap the profile photo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band stone" id="plan"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Four-week plan</p><h2>December, mapped out: three posts and two reels a week.</h2></div><p class="lead">Stories run daily on top of this. Holiday weeks lean on reels and recaps that can be prepared ahead.</p></div>
+  <div class="scroll" style="overflow-x:auto"><table class="cal" id="cal"></table></div>
+  <div class="calnote" id="calnote"></div>
+</div></section>
+
+<section class="band" id="replies"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Comments and DMs</p><h2>Every question answered, even at 2 a.m.</h2></div><p class="lead">Students write late at night, from other time zones, and often ask the same things. An assistant built on Meta's official tools replies in seconds, in English or Turkish, and passes anything unusual to a person.</p></div>
+  <div class="replies">
+    <div class="chat" role="img" aria-label="Example DM conversation with automatic replies">
+      <div class="ch"><img src="img/logo.png" alt=""><div><b>raufdenktasuniv</b><small>Example conversation</small></div></div>
+      <p class="trig"><b>Comment</b> “burs” under the scholarship post → the details arrive in DMs automatically</p>
+      <p class="msg in">Hi! Is the 80% scholarship real? Do I need to apply separately?</p>
+      <p class="msg out">Yes! Undergraduates can get up to 80% off tuition, graduate students 50%. There's no separate form: it comes with your admission offer. Apply here: apply.rdu.edu.tr</p>
+      <p class="mtag"><i></i>Automatic reply · approved answer</p>
+      <p class="msg in">Can I visit the campus before I apply?</p>
+      <p class="msg out">Good question! I've passed it to our team. A person will reply within 24 hours on working days.</p>
+      <p class="mtag hand"><i></i>Handed to a person</p>
+    </div>
+    <div class="rpts">
+      <div class="rpt"><span>1</span><h3>Comment a word, get a DM</h3><p>Someone comments “burs” or “apply” under a post and receives the scholarship details and the apply link in their DMs. The post gets more comments, the student gets an answer.</p></div>
+      <div class="rpt"><span>2</span><h3>Approved answers only</h3><p>The assistant only uses answers RDU has approved: rates, documents, dates and links. It never guesses about fees or admissions.</p></div>
+      <div class="rpt"><span>3</span><h3>A person for everything else</h3><p>Unusual or sensitive questions go straight to the team, with the conversation attached. Nobody is left without a reply.</p></div>
+      <div class="rpt"><span>4</span><h3>Phase two, after the pilot</h3><p>Built in months 2–3, once the pilot shows which questions come up most. Each monthly report shows how many questions were answered, and how fast.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band demo-band"><div class="wrap demo-band" style="padding:0"><div><h2>See it as a real Instagram page.</h2><p>Open the profile, tap posts, swipe the carousel, play reels with sound and open stories.</p></div><a class="btn demo" href="#demo" data-opendemo style="color:var(--red)">Open the Instagram demo &#8594;</a></div></section>
+
+<section class="band pilot" id="pilot"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Proposal</p><h2>Start with a four-week pilot.</h2></div><p class="lead">A short, low-risk trial. At the end you get a report with the numbers, and you decide whether to continue.</p></div>
+  <div class="made"><p class="mk">A note on the images</p><div><h3>Made with AI for this demo. Real where it matters.</h3><p>Every picture and video in this demo was made with AI: images in ChatGPT, voices with Microsoft's text-to-speech. That let me show the whole idea working before anyone picks up a camera.</p><p>For the real account I'd use both. AI keeps us fast and consistent: the animated cast, series like Ask Ela, explainers, deadlines and quick trend posts, always labelled as AI. But students choose a university they can trust, and trust comes from seeing the real place and the real people. So the campus, the old city and real students, filmed with their consent, carry the posts that show what life at RDU actually looks like. Anything that shows a real person or a real place will be real.</p></div></div>
+  <div class="pgrid">
+    <div class="pbox"><h3>What I deliver</h3><ul><li>A photo and video day on campus with real students</li><li>12 feed posts and 8 reels, designed and captioned in English and Turkish</li><li>Daily stories, including Ela's weekly question box</li><li>8 new highlight covers and a new bio</li><li>Replies drafted for common DM questions</li></ul></div>
+    <div class="pbox"><h3>What I need from RDU</h3><ul><li>One contact person who approves posts within two working days</li><li>Permission to photograph and film on campus and at events</li><li>The events calendar and admissions dates</li><li>Access to existing photos of the campus and students</li></ul></div>
+    <div class="pbox"><h3>What we'll measure</h3><ul><li>Reach and accounts reached outside Cyprus</li><li>Saves and shares per post</li><li>Profile visits and link clicks to apply.rdu.edu.tr</li><li>Direct messages from prospective students</li></ul></div>
+  </div>
+  <h2 style="font-size:clamp(26px,3vw,36px);margin-top:56px">After the pilot: the next six months.</h2>
+  <div class="pgrid road">
+    <div class="pbox"><p class="rm">Months 2–3</p><h3>Grow the series</h3><ul><li>Weekly series: “Ask Ela”, a day in each department, student stories</li><li>Every department filmed for real, replacing the AI references</li><li>The same reels reused on TikTok and YouTube Shorts</li><li>Automatic replies to comments and DMs with Meta’s official tools: approved answers only, anything unusual goes to a person</li></ul></div>
+    <div class="pbox"><p class="rm">Months 4–6</p><h3>Admissions season</h3><ul><li>Campaign around application and scholarship dates</li><li>Content for students in Türkiye and abroad, in English and Turkish</li><li>Monthly dashboard: reach, messages, link clicks to apply</li></ul></div>
+  </div>
+  <div class="why"><h2 style="font-size:clamp(26px,3vw,36px)">Why a Software Engineering student?</h2><p>I'm on campus every day, I know what students ask and where the real stories are, and I can build what a content agency can't: pages like this one, link-in-bio pages, story templates, an assistant that answers common comments and DMs automatically, and simple dashboards that track how the account grows.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Rauf Denktaş University · Instagram content demo</b><br>Prepared by <b>Saghar Mohammadzadeh</b>, RDU Software Engineering student, December 2026 · <a href="mailto:250503121@rdu.edu.tr">250503121@rdu.edu.tr</a><br>Facts from <a href="https://www.rdu.edu.tr/programs">rdu.edu.tr/programs</a>, <a href="https://www.rdu.edu.tr/admissions/scholarships">rdu.edu.tr/admissions/scholarships</a> and the public <a href="https://www.instagram.com/raufdenktasuniv/">@raufdenktasuniv</a> profile.</div>
+  <div>All images on this page are AI-generated concept visuals made with ChatGPT. Photorealistic scenes are references only: published posts will use real RDU photography wherever real people or places are shown. The RDU logo belongs to Rauf Denktaş University.</div>
+</div></footer>
+
+
+<div id="sim" role="dialog" aria-modal="true" aria-label="Instagram demo of @raufdenktasuniv">
+  <div class="sim-side">
+    <p class="kicker" style="color:#FF8B80">Live demo</p>
+    <h2>This is how @raufdenktasuniv could look.</h2>
+    <ul><li>Tap a post to open it, swipe the carousel</li><li>Double-tap a photo to like it</li><li>Open a reel: it plays with sound</li><li>Tap the profile photo or a highlight for stories</li><li>“See translation” shows the Turkish caption</li></ul>
+    <button type="button" class="fs-btn" id="fsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen view</button><br><button type="button" class="sim-back" data-close>&#8592; Back to the proposal</button>
+    <p class="note2">Concept demo, not the official account. Images are AI-generated concept visuals.</p>
+  </div>
+  <button type="button" class="fs-exit" id="fsExit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Back to phone view</button>
+  <div class="sim-phone" id="phone"><button type="button" class="ph-exp" id="phExp" aria-label="Full screen view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><div class="sim-scr" id="scr">
+    <div class="view" id="vProf">
+      <div class="sbar2"><span>9:41</span><span class="island"></span><span>5G</span></div>
+      <div class="top2" style="background:#fff"><button type="button" class="ib" data-close aria-label="Close demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>raufdenktasuniv<span class="sp"><button type="button" class="ib" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg></button><button type="button" class="ib" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
+      <div class="p2"><button type="button" class="ava" id="avaBtn" aria-label="Open stories"><img src="img/logo.png" alt=""></button><div><div style="font-weight:700;font-size:15px;margin-bottom:6px">Rauf Denktaş University</div><div class="st2"><span><b>9</b>posts</span><span><b>4,421</b>followers</span><span><b>0</b>following</span></div></div></div>
+      <div class="bio2"><span class="cat">College &amp; university</span><br>19 programmes inside the historic walls of Nicosia<br>Up to 80% scholarship, no separate application<br>Apply now: <a href="https://apply.rdu.edu.tr">apply.rdu.edu.tr</a></div>
+      <div class="btn2"><button type="button" class="fol" id="folBtn">Follow</button><button type="button">Message</button><button type="button">Apply</button></div>
+      <div class="hl2" id="hl2"></div>
+      <div class="tabs2" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button type="button" role="tab" aria-selected="false" data-tab="reels" aria-label="Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></button></div>
+      <div class="g2" id="g2"></div>
+      <div class="g2 reels2" id="g2r" hidden></div>
+      <div class="bnav"><button type="button" class="ib" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg></button><button type="button" class="ib" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="ib" data-openreels="0" aria-label="Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></button><button type="button" class="ib" aria-label="Profile"><img src="img/logo.png" alt="" style="width:26px;height:26px;border-radius:50%;border:1.5px solid #111"></button></div>
+    </div>
+    <div class="view sub" id="vFeed"><div class="top2" style="background:#fff"><button type="button" class="ib" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>Posts</div><div id="feed"></div></div>
+    <div class="view sub dark" id="vReels"><div class="rtop"><button type="button" class="ib" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>Reels<button type="button" class="ib" id="muteBtn" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" style="display:none" d="M16 9l5 6M21 9l-5 6"/></svg></button></div><div class="rvw" id="rvw"></div></div>
+    <div class="sv2" id="sv2"><div class="bars" id="svBars"></div><div class="sh"><img src="img/logo.png" alt=""><span>raufdenktasuniv <small id="svLbl"></small></span><button type="button" class="ib" id="svX" aria-label="Close story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="simg"><img id="svImg" alt=""></div><button type="button" class="zl" id="svL" aria-label="Previous"></button><button type="button" class="zr" id="svR" aria-label="Next"></button></div>
+    <span class="demo-tag">Concept demo · not the official account</span>
+  </div></div>
+</div>
+
+<script>
+{
+const L='img/logo.png';
+const I=n=>'img/'+n+'.jpg';
+const ICON={
+ apply:'<path d="M4 12l16-8-6 16-3-7z"/><path d="M11 13l9-9"/>',
+ scholar:'<circle cx="12" cy="10" r="6"/><path d="M9.5 12.5l5-5M9.6 8h.1M14.4 12h.1M8.5 15.5L7 21l5-2 5 2-1.5-5.5"/>',
+ programs:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+ campus:'<path d="M3 21h18M5 21V10a7 7 0 0114 0v11"/><path d="M9 21v-6a3 3 0 016 0v6"/>',
+ nicosia:'<path d="M3 21V9h3v2h3V9h3v2h3V9h3v2h3V9v12z"/><path d="M10 21v-4a2 2 0 014 0v4"/>',
+ events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z"/>',
+ sports:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
+ students:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14.5c3 0 6 1.5 6 5"/>'
+};
+const HL=[['apply','Apply'],['scholar','Scholarships'],['programs','Programmes'],['campus','Campus'],['nicosia','Nicosia'],['events','Events'],['sports','Sports'],['students','Students']];
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>';
+document.getElementById('hlMini').innerHTML=HL.slice(0,5).map(([k,t])=>'<figure><div class="ring"><div>'+svg(k)+'</div></div>'+t+'</figure>').join('');
+document.getElementById('hlBig').innerHTML=HL.map(([k,t])=>'<div><div class="ring"><div>'+svg(k)+'</div></div>'+t+'</div>').join('');
+
+/* audit units */
+const T={id:['National days','#1B1513'],evt:['Events','#2F7D6B'],adm:['Recruitment','#DF2122'],life:['Student life','#C27A1E']};
+const last12=[['evt','1 Dec'],['evt','27 Nov'],['adm','26 Nov'],['id','24 Nov'],['adm','20 Nov'],['life','20 Nov'],['id','15 Nov'],['id','9 Nov'],['id','6 Nov'],['id','29 Oct'],['evt','28 Oct'],['evt','26 Oct']];
+document.getElementById('units').innerHTML=last12.map(([k,d])=>'<div style="background:'+T[k][1]+'">'+d+'</div>').join('');
+const cnt=k=>last12.filter(x=>x[0]===k).length;
+document.getElementById('legend').innerHTML=Object.keys(T).map(k=>'<span><i style="background:'+T[k][1]+'"></i>'+T[k][0]+' · '+cnt(k)+'</span>').join('');
+
+/* pillars */
+const P=[['30%','Study at RDU','Scholarships, programmes, how to apply, entry dates.'],['25%','Life in walled Nicosia','Campus, the old city, housing, food, weekends.'],['20%','People of RDU','Real students, lecturers, alumni and the animated cast.'],['15%','Events, recapped','Not only the poster before, a 20-second reel after.'],['10%','Identity and news','National days and announcements, in one calm template.']];
+document.getElementById('pillars').innerHTML=P.map(p=>'<div class="pill"><div class="pc">'+p[0]+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p><div class="bar"><i style="width:'+(parseInt(p[0])*3.2)+'%"></i></div></div>').join('');
+
+/* post renderer */
+const foot=(dark)=>'<div class="pfoot"><img src="'+L+'" alt="">raufdenktasuniv</div>';
+const R={
+ photo:p=>'<div class="post'+(p.top?' top':'')+'"><img src="'+I(p.img)+'" alt="'+(p.alt||'')+'" loading="lazy" style="object-position:'+(p.pos||'50% 50%')+'"><div class="shade" style="background:'+(p.top?'linear-gradient(180deg,rgba(20,8,6,.85),rgba(20,8,6,.55) 38%,rgba(20,8,6,.05) 66%,rgba(20,8,6,.55))':'linear-gradient(180deg,rgba(20,8,6,.35),transparent 26%,transparent 34%,rgba(20,8,6,.5) 52%,rgba(20,8,6,.92) 82%)')+'"></div><div class="pin">'+(p.tag?'<span class="ptag">'+p.tag+'</span>':'')+'<div class="ph">'+p.h+'</div>'+(p.s?'<div class="ps">'+p.s+'</div>':'')+(p.top?'<div class="spacer"></div>':'')+foot()+'</div></div>',
+ steps:p=>'<div class="post cream"><div class="pin"><span class="ptag">'+p.tag+'</span><div class="ph" style="margin-top:6cqw">'+p.h+'</div><ol class="steps">'+p.items.map((t,i)=>'<li><b>'+(i+1)+'</b>'+t+'</li>').join('')+'</ol><div style="margin-top:auto">'+foot()+'</div></div></div>',
+ nums:p=>'<div class="post solid"><div class="pin"><span class="ptag" style="background:#fff;color:#DF2122">'+p.tag+'</span><div class="nums">'+p.items.map(x=>'<div><div class="big">'+x[0]+'</div><span>'+x[1]+'</span></div>').join('')+'</div>'+foot()+'</div></div>',
+ note:p=>'<div class="post cream"><div class="pin"><span class="ptag">'+p.tag+'</span><div class="nicon" aria-hidden="true">i</div><div class="ph" style="margin-top:auto;color:#1B1513">'+p.h+'</div><div class="ps" style="color:#6A5D55">'+p.s+'</div>'+foot()+'</div></div>',
+ day:p=>'<div class="post solid"><div class="stripe" style="top:9%"></div><div class="stripe" style="bottom:9%"></div><div class="pin" style="padding-top:17cqw;padding-bottom:15cqw"><div class="big" style="font-size:18cqw">'+p.big+'</div><div class="ph" style="margin-top:4cqw;font-size:6.6cqw">'+p.h+'</div><div class="ps">'+p.s+'</div><div style="margin-top:auto">'+foot()+'</div></div></div>'
+};
+const post=p=>R[p.kind||'photo'](p);
+
+const POSTS=[
+ {id:'scholar',carousel:true,label:'Carousel · 5 slides · Study at RDU',ai:['char','AI character art'],slides:[
+   {img:'05-tobi-letter',pos:'60% 30%',tag:'Scholarships',h:'Up to 80% off your tuition.',s:'Scholarships at RDU, with no separate application.',alt:'Animated student Tobi jumping for joy holding a letter'},
+   {kind:'steps',tag:'How it works',h:'Three steps. That’s it.',items:['Apply online at apply.rdu.edu.tr','Your scholarship arrives with your admission offer','Keep your GPA and it renews every semester']},
+   {kind:'nums',tag:'Scholarship rates',items:[['80%','up to, on tuition for undergraduate programmes'],['50%','on tuition for graduate programmes']]},
+   {kind:'note',tag:'Good to know',h:'It covers tuition. Other fees may still apply.',s:'Ask us anything in a DM. We reply within 24 hours on working days.'},
+   {img:'01-cast',pos:'50% 60%',tag:'Apply',h:'Your next chapter starts in Nicosia.',s:'apply.rdu.edu.tr · link in bio',alt:'Ela, Tobi and Arash in an old Nicosia street'}],
+  en:'Yes, it’s real. Undergraduate students at RDU can receive up to 80% off tuition, and graduate students 50%. There is no separate scholarship form: your offer comes with your admission. Swipe for how it works, and DM us your questions.',
+  tr:'Evet, gerçek. RDÜ’de lisans öğrencileri öğrenim ücretinde %80’e varan, lisansüstü öğrencileri ise %50 burs alabilir. Ayrı bir burs başvurusu yok; bursunuz kabul mektubunuzla birlikte gelir. Nasıl işlediğini görmek için kaydırın, sorularınızı DM’den iletin.',
+  tags:'#RaufDenktasUniversity #StudyInCyprus #Scholarship #Nicosia #StudyAbroad'},
+ {id:'cast',img:'01-cast',pos:'50% 55%',tag:'New series',h:'Meet Ela, Tobi and Arash.',s:'Three students, three countries, one walled city. Your animated guides to RDU.',alt:'Three animated students',label:'Single image · People of RDU',ai:['char','AI character art'],
+  en:'Say hi to our new animated guides. Ela studies Architecture, Tobi International Relations and Arash Software Engineering. Every week they’ll answer your questions about studying at RDU. Ask yours in the comments. (AI characters)',
+  tr:'Yeni animasyon rehberlerimizle tanışın: Mimarlık okuyan Ela, Uluslararası İlişkiler okuyan Tobi ve Yazılım Mühendisliği okuyan Arash. Her hafta RDÜ’de okumakla ilgili sorularınızı yanıtlayacaklar. Sorunuzu yorumlara yazın. (Yapay zekâ karakterleri)',
+  tags:'#RaufDenktasUniversity #StudentLife #Nicosia'},
+ {id:'se',img:'11-photo-code',pos:'50% 40%',top:true,tag:'Programme spotlight',h:'Software Engineering',s:'Bachelor’s degree · 4 years · 240 credits. Design, build and test the software the world runs on.',alt:'Hands typing code on a laptop',label:'Single image · Study at RDU',ai:['photo','Photorealistic AI reference'],
+  en:'Software engineers turn ideas into working systems. RDU’s Software Engineering degree takes 4 years (240 credits). Also at RDU: Information Systems and Technologies, and the 2-year Computer Technology and Programming programme. Details: rdu.edu.tr/programs',
+  tr:'Yazılım mühendisleri fikirleri çalışan sistemlere dönüştürür. RDÜ Yazılım Mühendisliği lisans programı 4 yıl (240 kredi) sürer. Ayrıca: Bilişim Sistemleri ve Teknolojileri ile 2 yıllık Bilgisayar Teknolojisi ve Programlama. Detaylar: rdu.edu.tr/programs',
+  tags:'#SoftwareEngineering #StudyInCyprus #RaufDenktasUniversity'},
+ {id:'walls',img:'06-photo-street',pos:'50% 60%',top:true,tag:'Life in Nicosia',h:'Our campus is inside a 16th-century city wall.',s:'Surlariçi, Nicosia. Class, coffee and five centuries of history on one street.',alt:'Morning street in old Nicosia with stone arches',label:'Single image · Life in walled Nicosia',ai:['photo','Photorealistic AI reference'],
+  en:'RDU’s main building is on Abdi Çavuş Street, inside the Venetian walls of old Nicosia. This is what the walk to class looks like. Save this for your first week here.',
+  tr:'RDÜ’nün ana binası, Lefkoşa’nın Venedik surlarının içinde, Abdi Çavuş Sokak’ta. Derse yürüyüş böyle görünüyor. İlk haftan için kaydet.',
+  tags:'#Nicosia #Lefkoşa #Surlariçi #StudyInCyprus'},
+ {id:'recap',img:'08-photo-seminar',pos:'50% 50%',tag:'Seminar recap',h:'Kemal Tanrısevdi and the founding of TMT',s:'30 Nov 2026 · Amfi · with the Cyprus Turkish History Society',alt:'Audience at a seminar in a stone lecture hall',label:'Carousel recap · Events',ai:['photo','Photorealistic AI reference'],
+  en:'Thank you to everyone who joined Monday’s seminar, organised with the Cyprus Turkish History Society. Swipe for the moments and the main takeaways. Full recording in our stories.',
+  tr:'Kıbrıs Türk Tarih Kurumu iş birliğiyle düzenlenen “TMT’nin Kuruluş Sürecinde Kemal Tanrısevdi” seminerimize katılan herkese teşekkürler. Öne çıkan anlar için kaydırın.',
+  tags:'#RaufDenktasUniversity #Seminar #KıbrısTarihi'},
+ {id:'exams',img:'07-photo-desk',pos:'50% 60%',top:true,tag:'Exam season',h:'Late night, tea, notes. You’ve got this.',s:'Ara sınavlarda başarılar. Tag the friend who studies with you.',alt:'Study desk at night by an arched window',label:'Single image · Life in walled Nicosia',ai:['photo','Photorealistic AI reference'],
+  en:'To everyone studying tonight: good luck this exam week from all of us at RDU. Tag the friend who keeps you going.',
+  tr:'Bu gece ders çalışan herkese: sınav haftanızda başarılar! Sana destek olan arkadaşını etiketle.',
+  tags:'#StudentLife #ExamWeek #RaufDenktasUniversity'},
+ {id:'ball',img:'09-photo-basketball',pos:'50% 35%',tag:'RDU Basketball',h:'Game night. Who’s coming?',s:'Home games, schedule and highlights in our stories.',alt:'Basketball player mid jump shot',label:'Single image · People of RDU',ai:['photo','Photorealistic AI reference'],
+  en:'Red shirts, loud stands. Come cheer for RDU Basketball. Next home game and the full schedule are in our Sports highlight.',
+  tr:'Kırmızı formalar, coşkulu tribünler. RDÜ Basketbol takımımızı desteklemeye gel! Maç programı Spor öne çıkanında.',
+  tags:'#RDUBasketball #UniversitySports #Lefkoşa'},
+ {id:'day',kind:'day',big:'15 Kasım',h:'Kuzey Kıbrıs Türk Cumhuriyeti’nin 43. kuruluş yıl dönümü kutlu olsun.',s:'Happy Republic Day.',label:'Single image · Identity and news',ai:['type','Pure design, no AI'],
+  en:'Celebrating the 43rd anniversary of the founding of the Turkish Republic of Northern Cyprus. A redesign of an existing post: calmer, in the same template as every other national day.',
+  tr:'Kuzey Kıbrıs Türk Cumhuriyeti’nin 43. kuruluş yıl dönümü kutlu olsun.',
+  tags:'#15Kasım #KKTC #RaufDenktasUniversity'},
+ {id:'alumni',img:'10-photo-graduation',pos:'50% 30%',tag:'Alumni stories',h:'Where will your degree take you?',s:'A new series about RDU graduates. Graduates, send us your story.',alt:'Graduates throwing caps in the air',label:'Single image · People of RDU',ai:['photo','Photorealistic AI reference'],
+  en:'Starting next month: one RDU graduate, one story, every two weeks. Are you an RDU graduate? Send us a DM, we’d love to feature you.',
+  tr:'Önümüzdeki aydan itibaren her iki haftada bir RDÜ mezunlarımızın hikâyeleri. RDÜ mezunu musun? Bize DM gönder, hikâyeni paylaşalım.',
+  tags:'#RDUAlumni #RaufDenktasUniversity #Graduation'}
+];
+
+/* profile grid: first slide for carousel */
+const thumb=p=>p.carousel?post(p.slides[0]):post(p);
+document.getElementById('grid9').innerHTML=POSTS.map(thumb).join('');
+
+/* gallery */
+const capHTML=(p,l)=>'<p class="cap"><b>raufdenktasuniv</b> '+p[l]+' <span class="tags">'+p.tags+'</span></p>';
+const metaHTML=p=>'<div class="meta"><b>'+p.label+'</b><div class="lang" role="group" aria-label="Caption language"><button type="button" aria-pressed="true" data-l="en">EN</button><button type="button" aria-pressed="false" data-l="tr">TR</button></div></div>';
+const pstrip=document.getElementById('pstrip');
+pstrip.innerHTML=POSTS.map((p,i)=>'<button type="button" class="pth" data-sp="'+i+'" aria-label="Open post '+(i+1)+' in the Instagram demo"><img src="'+(i?'sim/post-0'+(i+1)+'.jpg':'sim/post-01-scholarship-slide1.jpg')+'" alt="" loading="lazy">'+(p.carousel?'<span class="pc">1/5</span>':'')+'<i class="d '+p.ai[0]+'"></i></button>').join('');
+pstrip.addEventListener('click',e=>{const b=e.target.closest('.pth');if(!b)return;openSim();setTimeout(()=>{const g=document.querySelector('#g2 [data-post="'+b.dataset.sp+'"]');if(g)g.click();},80);});
+
+/* reels */
+const REELS=[
+ {title:'Ask Ela: is the 80% scholarship real?',lenS:23,fmt:'Talking character, lip-synced',audio:'Ela’s voice · original audio',talk:true,
+  caption:'Ela answers the question we get most. #AskEla (AI character)',
+  scenes:[
+   {img:'12-ela-talk',pos:'50% 30%',d:3.5,txt:'Is the <em>80% scholarship</em> real?',sub:'“Is the 80% scholarship at RDU real? Let me tell you.”'},
+   {img:'12-ela-talk',pos:'50% 22%',d:5,txt:'',sub:'“Yes! Undergraduates can get up to 80% off tuition, and graduate students 50%.”'},
+   {img:'05-tobi-letter',pos:'60% 30%',d:5,txt:'No separate application',sub:'“And you don’t apply for it separately. It comes with your admission offer.”'},
+   {img:'12-ela-talk',pos:'50% 30%',d:4.5,txt:'Apply: <em>link in bio</em>',sub:'“Keep your GPA up and it stays every semester. See you in Nicosia!”'}],
+  script:[['0–3 s','Hook on screen. Ela asks the question straight to camera.'],['3–8 s','Ela answers with the two rates. Rates appear as text.'],['8–13 s','Cut to Tobi celebrating. “No separate application.”'],['13–18 s','Back to Ela, call to action and apply link.']],
+  prod:'Produced without filming: an English text-to-speech voice, Turkish subtitles burned in, and lips that move with the voice. Calm on purpose, with no music, because this one explains. A new episode every week answers a real question from DMs.'},
+ {title:'A day in Software Engineering at RDU',len:'34 s',lenS:34,fixed:true,fmt:'Day-in-the-life, creator-style edit',audio:'Arash voice-over · house beat',
+  caption:'08:40 to 22:00 with Arash. Which part of the day is your favourite? #SoftwareEngineering (AI character)',
+  scenes:[
+   {img:'06-photo-street',pos:'50% 60%',d:4,txt:'08:40 · Walk to class through the old city',sub:'“My commute runs through 500 years of history.”'},
+   {img:'03-arash-lab',pos:'50% 40%',d:5,txt:'10:00 · Software Engineering lab',sub:'“First lab of the day: data structures.”'},
+   {img:'11-photo-code',pos:'50% 40%',d:5,txt:'14:00 · Team project sprint',sub:'“Team project time: build it, test it, ship it.”'},
+   {img:'07-photo-desk',pos:'50% 55%',d:5,txt:'22:00 · Exam prep. Tea is mandatory.',sub:'“Last push before midterms.”'},
+   {img:'01-cast',pos:'62% 55%',d:5,txt:'Come build with us.',sub:'Software Engineering · 4 years · 240 credits'}],
+  script:[['0–3.6 s','Hook: “A day in Software Engineering”, Arash to camera, then a glimpse of the team.'],['3.6–8.4 s','08:40. Walk through the old city, coffee, the campus gate.'],['8.4–13.2 s','10:00. Arash talks to camera in the lab, then code close-ups.'],['13.2–18 s','12:30. Lunch and çay with Ela and Tobi in a charming old café.'],['18–22.8 s','14:00. Team sprint at the whiteboard, “All tests passed” high-five.'],['22.8–27.6 s','22:00. Night study by a window over the lit old city.'],['27.6–34 s','Arash to camera, then the red end card: “Come build with us.”']],
+  prod:'Edited like a creator reel: beat cuts, camera moves, whip and zoom transitions, animated text and sound effects, with the music dipping under the voice. The same timings become a template any RDU student can film on a phone.'},
+ {title:'POV: your campus is inside a 16th-century wall',len:'26 s',lenS:26,fixed:true,fmt:'POV trend format, cuts on the beat',audio:'Tobi voice-over · Afro-house beat',
+  caption:'POV: you chose RDU. Tag someone who needs to see this. #StudyInCyprus',
+  scenes:[
+   {img:'04-tobi-walls',pos:'50% 40%',d:3.5,txt:'POV: your campus is inside a <em>16th-century</em> city wall',sub:''},
+   {img:'06-photo-street',pos:'50% 60%',d:3.5,txt:'Your morning commute',sub:''},
+   {img:'02-ela-studio',pos:'50% 45%',d:3.5,txt:'Your studio',sub:''},
+   {img:'10-photo-graduation',pos:'50% 30%',d:4.5,txt:'Your next chapter.',sub:'Rauf Denktaş University · Nicosia'}],
+  script:[['0–4.9 s','Tobi on the city walls says the hook to camera.'],['4.9–9.8 s','Morning coffee in a 400-year-old caravanserai.'],['9.8–14.7 s','Studying in a sunny stone courtyard, then the acceptance-letter jump.'],['14.7–19.6 s','Sunset on the walls with Ela and Arash, then a selfie.'],['19.6–26 s','Graduation cap toss, then the end card: “Your next chapter.”']],
+  prod:'Short and loopable, made to be shared and rewatched. Cuts land on the beat, so the edit works with whichever sound is trending that week. Every shot is a real spot in the old city we can refilm with real students.'}
+];
+REELS[0].voice='ela-en';REELS[0].trVoice='ela-tr';REELS[1].voice='arash';REELS[2].voice='tobi';
+REELS[0].who='Ela, English voice · Turkish subtitles';REELS[1].who='Arash, English voice · Turkish subtitles';REELS[2].who='Tobi, Nigerian English voice · Turkish subtitles';const VIDN=['reel-1-ask-ela','reel-2-day-in-software-engineering','reel-3-pov-city-walls'];
+REELS[0].tr=[{txt:'<em>%80 burs</em> gerçek mi?',sub:'“RDÜ’deki %80 burs gerçek mi? Hemen anlatayım.”'},{txt:'',sub:'“Evet! Lisans öğrencileri öğrenim ücretinde %80’e varan, lisansüstü öğrencileri ise %50 burs alabiliyor.”'},{txt:'Ayrı başvuru yok',sub:'“Üstelik ayrıca başvurmanıza gerek yok. Bursunuz kabul mektubunuzla birlikte geliyor.”'},{txt:'Başvuru: <em>bio’daki link</em>',sub:'“Not ortalamanı koru, bursun her dönem devam etsin. Lefkoşa’da görüşmek üzere!”'}];
+const DUR={"ela-en-1": 4.15, "ela-en-2": 6.36, "ela-en-3": 4.42, "ela-en-4": 5.16, "ela-tr-1": 5.38, "ela-tr-2": 9.02, "ela-tr-3": 6.74, "ela-tr-4": 6.53, "arash-1": 4.42, "arash-2": 4.25, "arash-3": 4.32, "arash-4": 4.87, "arash-5": 5.11, "tobi-1": 4.49, "tobi-2": 2.06, "tobi-3": 1.87, "tobi-4": 5.21};
+const clip=(r,i,l)=>(l==='tr'&&r.trVoice?r.trVoice:r.voice)+'-'+(i+1);
+const sd=(r,i,l)=>Math.max(r.scenes[i].d,(DUR[clip(r,i,l)]||0)+.55);
+const fmt=x=>(Math.round(x*10)/10).toString().replace(/\.0$/,'');
+const times=(r,l)=>r.fixed?r.script.map(s=>s[0]):(()=>{let t=0;return r.scenes.map((s,i)=>{const a=t;t+=sd(r,i,l);return fmt(a)+'–'+fmt(t)+' s';});})();
+const total=(r,l)=>r.lenS||Math.round(r.scenes.reduce((a,s,i)=>a+sd(r,i,l),0));
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" style="display:none" d="M16 9l5 6M21 9l-5 6"/></svg>';
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>';
+const bub='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4A8 8 0 1120 12z"/></svg>';
+const send='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>';
+const reelHTML=r=>r.scenes.map((s,i)=>'<div class="scene'+(i?'':' on')+'"><img src="'+I(s.img)+'" alt="" style="object-position:'+s.pos+'"></div>').join('')+
+ '<div class="rshade"></div><div class="prog">'+r.scenes.map(()=>'<i><b></b></i>').join('')+'</div>'+(r.talk||r.title.indexOf('Software')>-1?'<span class="badge">AI character</span>':'')+
+ '<div class="rtext"></div><div class="rsub"></div><div class="rside"><span>'+heart+'</span><span>'+bub+'</span><span>'+send+'</span></div>'+
+ '<div class="rfoot"><div class="who"><img src="'+L+'" alt="">raufdenktasuniv <em>Follow</em></div>'+r.caption.split('#')[0]+'<br>♫ '+r.audio+(r.talk?'<span class="wave"><i></i><i></i><i></i><i></i></span>':'')+'</div>'+
+ '<button type="button" class="rmute" aria-label="Mute" aria-pressed="false">'+spk+'</button><div class="rplay"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></div>';
+document.getElementById('reelsGrid').innerHTML=REELS.map((r,i)=>'<div class="rcol"><video class="rvid hv" src="video/'+VIDN[i]+'.mp4" poster="video/'+VIDN[i]+'-poster.jpg" controls playsinline preload="none" aria-label="Reel: '+r.title+'"></video><div class="rinfo"><h3>'+r.title+'</h3><p class="mute">'+r.fmt+' · '+total(r,'en')+' s</p><div class="voice"><span>Voice: '+r.who+'</span>'+''+'</div><details class="scr"><summary>Shot-by-shot script</summary><table class="script"><tbody>'+r.script.map((s,j)=>'<tr><td>'+times(r,'en')[j]+'</td><td>'+s[1]+'</td></tr>').join('')+'</tbody></table></details><p class="prod">'+r.prod+'</p></div></div>').join('');
+
+const players=[];
+document.querySelectorAll('.reel').forEach(el=>{
+ const r=REELS[+el.dataset.reel];el.innerHTML=reelHTML(r);
+ const sc=[...el.querySelectorAll('.scene')],bars=[...el.querySelectorAll('.prog b')],tx=el.querySelector('.rtext'),sb=el.querySelector('.rsub');
+ const st={i:0,t:0,on:false,last:0,l:'en'};
+ const au=new Audio();au.preload='auto';
+ const mb=el.querySelector('.rmute');
+ const show=i=>{st.i=i;st.t=0;sc.forEach((s,j)=>{s.classList.toggle('on',j===i);const im=s.querySelector('img');im.style.animation='none';void im.offsetWidth;im.style.animation='';});
+  const d=sd(r,i,st.l),sx=st.l==='tr'&&r.tr?r.tr[i]:r.scenes[i];
+  sc[i].style.setProperty('--d',d+'s');tx.innerHTML=sx.txt;sb.innerHTML=sx.sub?'<span>'+sx.sub+'</span>':'';
+  bars.forEach((b,j)=>b.style.width=j<i?'100%':'0');
+  au.src='audio/'+clip(r,i,st.l)+'.mp3';if(st.on){au.play().catch(()=>{});}};
+ const tick=now=>{if(!st.on)return;const dt=(now-st.last)/1000;st.last=now;st.t+=dt;const d=sd(r,st.i,st.l);bars[st.i].style.width=Math.min(100,st.t/d*100)+'%';
+  if(st.t>=d){show((st.i+1)%sc.length);}requestAnimationFrame(tick);};
+ const ctl={stop(){if(st.on){st.on=false;el.classList.remove('playing');au.pause();}}};
+ const toggle=()=>{st.on=!st.on;el.classList.toggle('playing',st.on);el.setAttribute('aria-pressed',st.on);if(st.on){players.forEach(p=>p!==ctl&&p.stop());st.last=performance.now();if(!au.ended)au.play().catch(()=>{});requestAnimationFrame(tick);}else au.pause();};
+ players.push(ctl);
+ el._lang=l=>{ctl.stop();st.l=l;show(0);};
+ mb.addEventListener('click',e=>{e.stopPropagation();au.muted=!au.muted;mb.setAttribute('aria-pressed',au.muted);mb.setAttribute('aria-label',au.muted?'Unmute':'Mute');mb.querySelector('.w').style.display=au.muted?'none':'';mb.querySelector('.x').style.display=au.muted?'':'none';});
+ el.addEventListener('click',toggle);
+ el.addEventListener('keydown',e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+ show(0);
+});
+document.getElementById('reelsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-rl] button');if(!b)return;const g=b.parentElement,i=+g.dataset.rl,l=b.dataset.l;
+ g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ document.querySelector('#reelsGrid .reel[data-reel="'+i+'"]')._lang(l);
+ const col=g.closest('.rcol');col.querySelector('.mute').textContent=REELS[i].fmt+' · '+total(REELS[i],l)+' s';col.querySelectorAll('.script td:first-child').forEach((td,j)=>td.textContent=times(REELS[i],l)[j]);});
+
+/* reel ideas */
+
+/* cast */
+const PEOPLE=[['02-ela-studio','Ela, 20','Turkish Cypriot · Architecture','Host of #AskEla: scholarships, applying, first weeks.'],['04-tobi-walls','Tobi, 21','Nigerian · International Relations','Life in Nicosia, housing, weekends, culture.'],['03-arash-lab','Arash, 22','Iranian · Software Engineering','Labs, projects, exam season, tech careers.']];
+document.getElementById('people').innerHTML=PEOPLE.map(p=>'<div class="person"><img src="'+I(p[0])+'" alt="" loading="lazy"><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p><p class="role">'+p[3]+'</p></div></div>').join('');
+
+/* calendar: weeks starting Mon 7 Dec 2026 */
+const K={adm:'Study at RDU',life:'Life in Nicosia',ppl:'People of RDU',evt:'Events',id:'Identity and news'};
+const W=[
+ ['Week 1','7–13 Dec',[['ppl','Post','Meet the cast'],null,['adm','Reel','Ask Ela: 80% scholarship'],['adm','Carousel','Scholarship in 5 slides'],['life','Post','Campus inside the walls'],['life','Reel','POV: 16th-century wall'],null]],
+ ['Week 2','14–20 Dec',[['adm','Post','Software Engineering'],null,['adm','Reel','A day in Software Eng.'],['ppl','Post','RDU Basketball'],['evt','Carousel','Seminar recap'],['evt','Reel','Event in 20 seconds'],null]],
+ ['Week 3','21–27 Dec',[['ppl','Post','Alumni stories launch'],null,['life','Reel','3 things about North Cyprus'],['life','Post','Exam-season support'],['id','Post','Winter break hours'],['ppl','Reel','Ask Tobi: what to pack'],null]],
+ ['Week 4','28 Dec–3 Jan',[['id','Carousel','2026 at RDU, in 10 photos'],null,['life','Reel','RDU in 15 seconds'],['id','Post','Happy New Year 2027'],['adm','Post','Admissions: how to apply'],['adm','Reel','Ask Ela: how to apply'],null]]];
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+document.getElementById('cal').innerHTML='<thead><tr><th>Week</th>'+days.map(d=>'<th>'+d+'</th>').join('')+'</tr></thead><tbody>'+W.map(w=>'<tr><td>'+w[0]+'<small>'+w[1]+'</small></td>'+w[2].map(c=>'<td>'+(c?'<span class="chip k-'+c[0]+'"><small>'+c[1]+'</small>'+c[2]+'</span>':'')+'</td>').join('')+'</tr>').join('')+'</tbody>';
+document.getElementById('calnote').innerHTML=Object.keys(K).map(k=>'<span><i class="k-'+k+'"></i>'+K[k]+'</span>').join('')+'<span style="color:#6A5D55">Stories every day, not shown.</span>';
+
+/* scroll tour (model B) */
+(function(){const sec=document.getElementById('tour');if(!sec)return;
+ const ph=document.getElementById('tphone'),caps=[...sec.querySelectorAll('.tour-cap')],scr=[...sec.querySelectorAll('.ts')],dots=[...document.getElementById('tourDots').children];
+ const car=document.getElementById('tcar'),cn=document.getElementById('tcn'),cd=[...document.getElementById('tcd').children],vid=document.getElementById('tvid'),bar=document.getElementById('tsbar'),cta=document.getElementById('tourCta'),head=document.getElementById('tourHead');
+ const N=5,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;
+ const RY=[-22,18,-16,16,0],RX=[8,-4,6,-4,0];let cur=-1,raf=0;
+ function upd(){raf=0;const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight,p=cl(-r.top/span,0,1),f=p*N,s=Math.min(N-1,Math.floor(f)),lp=f-s;
+  // phone pose: hold each step, turn between steps
+  const tr=ease(cl((lp-.72)/.28,0,1)),nx=Math.min(N-1,s+1);
+  let ry=lerp(RY[s],RY[nx],tr),rx=lerp(RX[s],RX[nx],tr),sc=1,ty=0;
+  if(s===0&&p<.06){const a=ease(p/.06);ry=lerp(-40,RY[0],a);rx=lerp(18,RX[0],a);sc=lerp(.82,1,a);}
+  if(s===N-1){const a=ease(cl((lp-.15)/.6,0,1));sc=lerp(1,1.06,a);ty=lerp(0,-1.5,a);}
+  ph.style.transform='translateY('+ty+'vh) rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+  if(s!==cur){cur=s;caps.forEach((c,i)=>c.classList.toggle('on',i===s));scr.forEach((c,i)=>c.classList.toggle('on',i===s));dots.forEach((d,i)=>d.classList.toggle('on',i===s));
+   if(s===2){vid.preload='auto';vid.play().catch(()=>{});}else vid.pause();cta.classList.toggle('on',s===N-1);}
+  head.style.opacity=p<.03?1:0;
+  if(s===1){const pos=cl(lp*1.15,0,1)*4,k=Math.floor(pos),fr=pos-k,x=k+ease(cl((fr-.45)/.4,0,1));car.style.transform='translateX('+(-Math.min(4,x)*100)+'%)';const i=Math.round(Math.min(4,x));cn.textContent=(i+1)+'/5';cd.forEach((d,j)=>d.classList.toggle('on',j===i));}
+  if(s===3)bar.style.width=cl(lp*1.2,0,1)*100+'%';}
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);},{passive:true});addEventListener('resize',upd);upd();
+})();
+/* ---------- Instagram demo ---------- */
+const SIMG=['sim/post-01-scholarship-slide1.jpg','sim/post-02.jpg','sim/post-03.jpg','sim/post-04.jpg','sim/post-05.jpg','sim/post-06.jpg','sim/post-07.jpg','sim/post-08.jpg','sim/post-09.jpg'];
+const SLIDES=[1,2,3,4,5].map(n=>'sim/post-01-scholarship-slide'+n+'.jpg');
+const media=i=>i===0?SLIDES:[SIMG[i]];
+const VID=['reel-1-ask-ela','reel-2-day-in-software-engineering','reel-3-pov-city-walls'];
+const VCAP=['Ela answers the question we get most: is the 80% scholarship real? #AskEla (AI character)','08:40 to 22:00 with Arash. Which part of the day is your favourite? #SoftwareEngineering (AI character)','POV: you chose RDU. Tag someone who needs to see this. #StudyInCyprus'];
+const DATES=['7 December','7 December','14 December','11 December','18 December','23 December','17 December','15 November','21 December'];
+const sim=document.getElementById('sim'),scr=document.getElementById('scr');
+const $=id=>document.getElementById(id);
+const IC={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',
+ cmt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4A8 8 0 1120 12z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+ save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+ multi:'<svg class="mk" viewBox="0 0 24 24" fill="#fff"><path d="M7 3h11a3 3 0 013 3v11h-2V6a1 1 0 00-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',
+ play:'<svg class="mk" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>'};
+/* profile */
+$('hl2').innerHTML=HL.map(([k,t],i)=>'<button type="button" data-hl="'+i+'"><div class="ring"><div>'+svg(k)+'</div></div>'+t+'</button>').join('');
+$('g2').innerHTML=SIMG.map((s,i)=>'<button type="button" data-post="'+i+'" aria-label="Open post '+(i+1)+'"><img src="'+s+'" alt="" loading="lazy">'+(i===0?IC.multi:'')+'</button>').join('');
+$('g2r').innerHTML=VID.map((v,i)=>'<button type="button" data-openreels="'+i+'" aria-label="Open reel '+(i+1)+'"><img src="video/'+v+'-poster.jpg" alt="" loading="lazy">'+IC.play+'</button>').join('');
+document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs2 button').forEach(x=>x.setAttribute('aria-selected',x===b));$('g2').hidden=b.dataset.tab!=='posts';$('g2r').hidden=b.dataset.tab!=='reels';});
+$('folBtn').onclick=e=>{const b=e.currentTarget;b.classList.toggle('on');b.textContent=b.classList.contains('on')?'Following':'Follow';};
+/* carousel helpers: mouse drag + smooth slide */
+setTimeout(()=>{const tk=document.getElementById('track');if(tk)dragScroll(tk);},0);
+function goSlide(t,i){const n=t.children.length;i=Math.max(0,Math.min(i,n-1));t.style.scrollSnapType='none';t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});clearTimeout(t._sn);t._sn=setTimeout(()=>t.style.scrollSnapType='',600);}
+function dragScroll(t){let x0=0,s0=0,down=false,moved=false;
+ t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=t.scrollLeft;t.style.scrollSnapType='none';t.style.scrollBehavior='auto';t.style.cursor='grabbing';});
+ window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;t.scrollLeft=s0-dx;});
+ window.addEventListener('pointerup',e=>{if(!down)return;down=false;t.style.cursor='';t.style.scrollBehavior='';const w=t.clientWidth,dx=e.clientX-x0;let i=Math.round(s0/w);if(dx<-w*.12)i++;else if(dx>w*.12)i--;goSlide(t,i);});
+ t.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+ t.addEventListener('dragstart',e=>e.preventDefault());}
+/* feed */
+$('feed').innerHTML=POSTS.map((p,i)=>{const m=media(i);
+ return '<article class="fp" id="fp'+i+'"><div class="fh"><img src="img/logo.png" alt=""><div>raufdenktasuniv<small>Nicosia, North Cyprus</small></div></div>'+
+ '<div class="fm"><div class="trk">'+m.map(s=>'<img src="'+s+'" alt="" loading="lazy" draggable="false">').join('')+'</div>'+(m.length>1?'<span class="cnt">1/'+m.length+'</span><button type="button" class="car-a l" aria-label="Previous slide" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="car-a r" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></button>':'')+'<svg class="bigh" viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></div>'+
+ '<div class="fa"><button type="button" class="ib lk" aria-label="Like">'+IC.heart+'</button><button type="button" class="ib" aria-label="Comment">'+IC.cmt+'</button><button type="button" class="ib" aria-label="Share">'+IC.send+'</button>'+(m.length>1?'<span class="dt">'+m.map((s,j)=>'<i class="'+(j?'':'on')+'"></i>').join('')+'</span>':'')+'<button type="button" class="ib sv" aria-label="Save">'+IC.save+'</button></div>'+
+ '<div class="fc"><b>raufdenktasuniv</b> <span class="ct">'+p.en+'</span> <span class="tg">'+p.tags+'</span><button type="button" class="tr" data-i="'+i+'">See translation</button><div class="dte">'+DATES[i]+'</div></div></article>';}).join('');
+const feed=$('feed');
+feed.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('lk')||b.classList.contains('sv')){b.classList.toggle(b.classList.contains('lk')?'liked':'saved');}
+ if(b.classList.contains('tr')){const p=POSTS[+b.dataset.i],c=b.parentElement.querySelector('.ct'),on=b.dataset.on==='1';c.textContent=on?p.en:p.tr;b.dataset.on=on?'0':'1';b.textContent=on?'See translation':'See original';}});
+feed.querySelectorAll('.fm').forEach(fm=>{const t=fm.querySelector('.trk'),cnt=fm.querySelector('.cnt'),dots=[...fm.parentElement.querySelectorAll('.dt i')];
+ const al=fm.querySelector('.car-a.l'),ar=fm.querySelector('.car-a.r'),n=t.children.length;
+ t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(cnt)cnt.textContent=(i+1)+'/'+dots.length;dots.forEach((d,j)=>d.classList.toggle('on',j===i));if(al){al.hidden=i<=0;ar.hidden=i>=n-1;}},{passive:true});
+ if(al){al.onclick=e=>{e.stopPropagation();goSlide(t,Math.round(t.scrollLeft/t.clientWidth)-1);};ar.onclick=e=>{e.stopPropagation();goSlide(t,Math.round(t.scrollLeft/t.clientWidth)+1);};
+  dragScroll(t);
+  new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting&&$('vFeed').classList.contains('on')){o.disconnect();setTimeout(()=>{if(t.scrollLeft<5){goSlide(t,1);setTimeout(()=>goSlide(t,0),1100);}},700);}}),{root:$('vFeed'),threshold:.7}).observe(t);}
+ t.addEventListener('dblclick',()=>{const h=fm.querySelector('.bigh'),lk=fm.parentElement.querySelector('.lk');lk.classList.add('liked');h.classList.add('go');setTimeout(()=>h.classList.remove('go'),650);});});
+/* reels */
+$('rvw').innerHTML=VID.map((v,i)=>'<div class="rv paused" data-i="'+i+'"><video src="video/'+v+'.mp4" poster="video/'+v+'-poster.jpg" playsinline loop preload="none"></video><div class="pz"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div><div class="side"><button type="button" class="ib lk" aria-label="Like">'+IC.heart+'</button><button type="button" class="ib" aria-label="Comment">'+IC.cmt+'</button><button type="button" class="ib" aria-label="Share">'+IC.send+'</button></div><div class="cap3"><div class="who"><img src="img/logo.png" alt="">raufdenktasuniv <span>Follow</span></div><span class="ct">'+VCAP[i]+'</span></div></div>').join('');
+const rvs=[...document.querySelectorAll('.rv')];let muted=false;
+const playRv=rv=>{const v=rv.querySelector('video');v.muted=muted;v.play().then(()=>rv.classList.remove('paused')).catch(()=>{v.muted=true;v.play().then(()=>rv.classList.remove('paused')).catch(()=>{});});};
+const pauseRv=rv=>{rv.querySelector('video').pause();rv.classList.add('paused');};
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(!$('vReels').classList.contains('on'))return;en.isIntersecting?playRv(en.target):pauseRv(en.target);}),{root:$('rvw'),threshold:.6});
+rvs.forEach(rv=>{rvObs.observe(rv);rv.addEventListener('click',e=>{if(e.target.closest('.side'))return;rv.querySelector('video').paused?playRv(rv):pauseRv(rv);});});
+$('rvw').addEventListener('click',e=>{const b=e.target.closest('.lk');if(b)b.classList.toggle('liked');});
+$('muteBtn').onclick=()=>{muted=!muted;rvs.forEach(rv=>rv.querySelector('video').muted=muted);const m=$('muteBtn');m.querySelector('.w').style.display=muted?'none':'';m.querySelector('.x').style.display=muted?'':'none';m.setAttribute('aria-label',muted?'Unmute':'Mute');};
+/* views */
+const openView=id=>$(id).classList.add('on');
+const closeViews=()=>{document.querySelectorAll('.view.sub').forEach(v=>v.classList.remove('on'));rvs.forEach(pauseRv);};
+scr.addEventListener('click',e=>{const b=e.target.closest('[data-post],[data-openreels],[data-back],[data-hl]');if(!b)return;
+ if(b.dataset.post!==undefined){openView('vFeed');const el=$('fp'+b.dataset.post);$('vFeed').scrollTop=el.offsetTop-52;}
+ else if(b.dataset.openreels!==undefined){openView('vReels');const rv=rvs[+b.dataset.openreels];$('rvw').scrollTop=rv.offsetTop;playRv(rv);}
+ else if(b.dataset.back!==undefined)closeViews();
+ else if(b.dataset.hl!==undefined)story(HLS[+b.dataset.hl],HL[+b.dataset.hl][1]);});
+/* stories */
+const ST2=['sim/story-01-ask-ela.jpg','sim/story-02-event-countdown.jpg'];
+const HLS=[[ST2[0],SLIDES[4]],SLIDES.slice(0,4),[SIMG[2]],[SIMG[3],SIMG[1]],[SIMG[3],'video/reel-3-pov-city-walls-poster.jpg'],[ST2[1],SIMG[4]],[SIMG[6]],[SIMG[1],SIMG[8]]];
+let sq=[],si=0,stT=0,stLast=0,stOn=false;
+const SD=5;
+const showSt=i=>{si=i;stT=0;const src=sq[i];const im=$('svImg');im.src=src;im.classList.toggle('full',src.indexOf('story-')>-1||src.indexOf('poster')>-1);[...$('svBars').children].forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0');};
+const stTick=now=>{if(!stOn)return;stT+=(now-stLast)/1000;stLast=now;const b=$('svBars').children[si];if(b)b.firstChild.style.width=Math.min(100,stT/SD*100)+'%';if(stT>=SD){si+1<sq.length?showSt(si+1):closeSt();}requestAnimationFrame(stTick);};
+const story=(list,label)=>{sq=list;$('svLbl').textContent=label||'2h';$('svBars').innerHTML=list.map(()=>'<i><b></b></i>').join('');$('sv2').classList.add('on');showSt(0);stOn=true;stLast=performance.now();requestAnimationFrame(stTick);};
+const closeSt=()=>{stOn=false;$('sv2').classList.remove('on');$('avaBtn').classList.add('seen');};
+$('svX').onclick=closeSt;$('svR').onclick=()=>si+1<sq.length?showSt(si+1):closeSt();$('svL').onclick=()=>showSt(Math.max(0,si-1));
+$('avaBtn').onclick=()=>story(ST2,'2h');
+/* 3D tilt + full screen */
+const phone=$('phone');
+sim.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||sim.classList.contains('full'))return;
+ const r=phone.getBoundingClientRect(),inside=e.clientX>r.left-20&&e.clientX<r.right+20&&e.clientY>r.top-20&&e.clientY<r.bottom+20;
+ if(inside){phone.style.setProperty('--ry','0deg');phone.style.setProperty('--rx','0deg');return;}
+ const cx=(e.clientX/innerWidth-.5),cy=(e.clientY/innerHeight-.5);phone.style.setProperty('--ry',(cx*22).toFixed(1)+'deg');phone.style.setProperty('--rx',(-cy*12).toFixed(1)+'deg');});
+const applyFull=on=>{sim.classList.toggle('full',on);if(!on){phone.style.removeProperty('--ry');phone.style.removeProperty('--rx');}};
+const setFull=(on,anim)=>{if(sim.classList.contains('full')===on)return;if(anim!==false&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){phone.style.setProperty('--ry','0deg');phone.style.setProperty('--rx','0deg');document.startViewTransition(()=>applyFull(on));}else applyFull(on);};
+$('fsBtn').onclick=()=>setFull(true);$('phExp').onclick=()=>setFull(true);$('fsExit').onclick=()=>setFull(false);
+/* open / close the demo */
+let lastFocus=null;
+const openSim=()=>{lastFocus=document.activeElement;sim.classList.add('intro','open');requestAnimationFrame(()=>requestAnimationFrame(()=>sim.classList.remove('intro')));document.body.classList.add('lock');document.querySelectorAll('video.hv').forEach(v=>v.pause());if(location.hash!=='#demo')history.replaceState(null,'','#demo');setTimeout(()=>sim.querySelector('[data-close]').focus(),50);};
+const closeSim=()=>{closeSt();closeViews();setFull(false,false);sim.classList.remove('open');document.body.classList.remove('lock');if(location.hash==='#demo')history.replaceState(null,'',location.pathname+location.search);if(lastFocus)lastFocus.focus();};
+document.querySelectorAll('[data-opendemo]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openSim();if(b.hasAttribute('data-full')&&innerWidth>860)applyFull(true);}));
+sim.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSim);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sim.classList.contains('open')){$('sv2').classList.contains('on')?closeSt():sim.classList.contains('full')?setFull(false):document.querySelector('.view.sub.on')?closeViews():closeSim();}});
+window.addEventListener('hashchange',()=>{location.hash==='#demo'?openSim():sim.classList.contains('open')&&closeSim();});
+if(location.hash==='#demo')openSim();
+document.querySelectorAll('.snd').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=v.muted?'Tap for sound':'Sound on';if(v.paused)v.play().catch(()=>{});});
+
+document.querySelectorAll('[data-opendemo][role=button]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSim();}}));
+document.addEventListener('play',e=>{if(!e.target.classList||!e.target.classList.contains('hv'))return;document.querySelectorAll('video.hv').forEach(v=>{if(v!==e.target&&!v.muted)v.pause();});},true);
+}
+</script>
+<script>
+/* page language: English / Turkish. Instagram content (post designs, reels, the demo phone) keeps its own languages. */
+(function(){
+const TR_DICT={"Replies": "Yanıtlar", "Plan": "Plan", "Every post comes with its caption in English and Turkish. Tap one to open it in the Instagram demo, where you can swipe the carousel and read both captions.": "Her gönderi İngilizce ve Türkçe açıklamasıyla birlikte gelir. Instagram demosunda açmak için birine dokunun; orada kaydırmalı gönderiyi kaydırabilir ve iki açıklamayı da okuyabilirsiniz.", "Shot-by-shot script": "Sahne sahne senaryo", "Story templates, like Ela’s weekly question box and event countdowns, are in the Instagram demo: tap the profile photo.": "Ela’nın haftalık soru kutusu ve etkinlik geri sayımları gibi hikâye şablonları Instagram demosunda: profil fotoğrafına dokunun.","Comments and DMs": "Yorumlar ve DM’ler", "Every question answered, even at 2 a.m.": "Her soruya yanıt, gece 2’de bile.", "Students write late at night, from other time zones, and often ask the same things. An assistant built on Meta's official tools replies in seconds, in English or Turkish, and passes anything unusual to a person.": "Öğrenciler gece geç saatlerde, farklı saat dilimlerinden yazıyor ve çoğu zaman aynı şeyleri soruyor. Meta’nın resmî araçlarıyla kurulan bir asistan saniyeler içinde, İngilizce ya da Türkçe yanıt verir ve sıra dışı her soruyu bir kişiye iletir.", "Example conversation": "Örnek konuşma", "<b>Comment</b> “burs” under the scholarship post → the details arrive in DMs automatically": "<b>Yorum</b> Burs gönderisinin altına “burs” yazılır → bilgiler otomatik olarak DM’den gelir", "Hi! Is the 80% scholarship real? Do I need to apply separately?": "Merhaba! %80 burs gerçek mi? Ayrıca başvurmam gerekiyor mu?", "Yes! Undergraduates can get up to 80% off tuition, graduate students 50%. There's no separate form: it comes with your admission offer. Apply here: apply.rdu.edu.tr": "Evet! Lisans öğrencileri öğrenim ücretinde %80’e varan, lisansüstü öğrencileri %50 burs alabiliyor. Ayrı bir form yok: burs, kabul mektubunuzla birlikte gelir. Başvuru: apply.rdu.edu.tr", "<i></i>Automatic reply · approved answer": "<i></i>Otomatik yanıt · onaylı cevap", "Can I visit the campus before I apply?": "Başvurmadan önce kampüsü ziyaret edebilir miyim?", "Good question! I've passed it to our team. A person will reply within 24 hours on working days.": "Güzel soru! Sorunuzu ekibimize ilettim. İş günlerinde 24 saat içinde bir kişi size yanıt verecek.", "<i></i>Handed to a person": "<i></i>Bir kişiye iletildi", "Comment a word, get a DM": "Bir kelime yaz, DM al", "Someone comments “burs” or “apply” under a post and receives the scholarship details and the apply link in their DMs. The post gets more comments, the student gets an answer.": "Biri bir gönderinin altına “burs” ya da “başvuru” yazar; burs bilgileri ve başvuru linki DM’ine gelir. Gönderi daha çok yorum alır, öğrenci de yanıtını alır.", "Approved answers only": "Yalnızca onaylı cevaplar", "The assistant only uses answers RDU has approved: rates, documents, dates and links. It never guesses about fees or admissions.": "Asistan yalnızca RDÜ’nün onayladığı cevapları kullanır: oranlar, belgeler, tarihler ve linkler. Ücretler ya da kabul konusunda asla tahmin yürütmez.", "A person for everything else": "Geri kalan her şey için bir kişi", "Unusual or sensitive questions go straight to the team, with the conversation attached. Nobody is left without a reply.": "Sıra dışı ya da hassas sorular, konuşmanın tamamıyla birlikte doğrudan ekibe gider. Kimse yanıtsız kalmaz.", "Phase two, after the pilot": "Pilottan sonra, ikinci aşama", "Built in months 2–3, once the pilot shows which questions come up most. Each monthly report shows how many questions were answered, and how fast.": "Pilot en sık gelen soruları gösterdikten sonra, 2–3. aylarda kurulur. Her aylık raporda kaç soruya ve ne kadar hızlı yanıt verildiği yer alır.","Automatic replies to comments and DMs with Meta’s official tools: approved answers only, anything unusual goes to a person": "Meta’nın resmî araçlarıyla yorum ve DM’lere otomatik yanıt: yalnızca onaylı cevaplar, sıra dışı her soru bir kişiye yönlendirilir","30%": "%30", "25%": "%25", "20%": "%20", "15%": "%15", "10%": "%10", "0–4.7 s": "0–4.7 sn", "4.7–11.6 s": "4.7–11.6 sn", "11.6–16.6 s": "11.6–16.6 sn", "16.6–22.3 s": "16.6–22.3 sn", "0–3.6 s": "0–3.6 sn", "3.6–8.4 s": "3.6–8.4 sn", "8.4–13.2 s": "8.4–13.2 sn", "13.2–18 s": "13.2–18 sn", "18–22.8 s": "18–22.8 sn", "22.8–27.6 s": "22.8–27.6 sn", "27.6–34 s": "27.6–34 sn", "0–4.9 s": "0–4.9 sn", "4.9–9.8 s": "4.9–9.8 sn", "9.8–14.7 s": "9.8–14.7 sn", "14.7–19.6 s": "14.7–19.6 sn", "19.6–26 s": "19.6–26 sn","Today": "Bugün", "Strategy": "Strateji", "Posts": "Gönderiler", "Reels": "Reels", "Cast": "Karakterler", "Highlights": "Öne Çıkanlar", "4-week plan": "Plan", "Pilot": "Pilot", "Open Instagram demo": "Instagram demosunu aç", "Content demo for @raufdenktasuniv": "@raufdenktasuniv için içerik demosu", "Rauf Denktaş University, made for the Instagram generation.": "Instagram kuşağı için Rauf Denktaş Üniversitesi.", "A ready-to-post demo: a redesigned profile, nine feed posts, three reels you can play, a cast of animated student guides, custom highlight icons and a four-week plan, all built around what makes RDU different: up to 80% scholarships and a campus inside the walls of old Nicosia.": "Paylaşıma hazır bir demo: yenilenmiş bir profil, dokuz gönderi, izleyebileceğiniz üç Reels, animasyon öğrenci rehberlerinden oluşan bir karakter ekibi, özel öne çıkan simgeleri ve dört haftalık bir plan. Hepsi RDÜ’yü farklı kılan iki şey üzerine kurulu: %80’e varan burslar ve eski Lefkoşa surlarının içindeki bir kampüs.", "Open the Instagram demo →": "Instagram demosunu aç →", "See the posts": "Gönderileri gör", "<b>9</b>feed posts": "<b>9</b>gönderi", "<b>3</b>playable reels": "<b>3</b>Reels", "<b>8</b>highlight icons": "<b>8</b>öne çıkan", "<b>4</b>weeks planned": "<b>4</b>haftalık plan", "Prepared by <b>Saghar Mohammadzadeh</b>, a Software Engineering student at RDU. I built this page for this proposal, using AI as my design and coding assistant.": "Hazırlayan: <b>Saghar Mohammadzadeh</b>, RDÜ Yazılım Mühendisliği öğrencisi. Bu sayfayı bu teklif için, yapay zekâyı tasarım ve kodlama asistanı olarak kullanarak hazırladım.", "Tap to try it": "Denemek için dokunun", "Scroll to explore ↓": "Keşfetmek için kaydırın ↓", "01 · Profile": "01 · Profil", "A profile that explains RDU in three seconds.": "RDÜ’yü üç saniyede anlatan bir profil.", "Clear bio, an apply link, branded highlight icons and a grid that looks like one brand.": "Net bir biyografi, başvuru linki, markaya özel öne çıkan simgeleri ve tek bir marka gibi görünen bir gönderi düzeni.", "02 · Carousel posts": "02 · Kaydırmalı gönderiler", "Posts people swipe through.": "İnsanların sonuna kadar kaydırdığı gönderiler.", "Five slides that answer one real question students ask: is the 80% scholarship real?": "Öğrencilerin gerçekten sorduğu tek bir soruyu yanıtlayan beş slayt: %80 burs gerçek mi?", "03 · Reels": "03 · Reels", "Reels with a voice.": "Sesli Reels.", "English voice, Turkish subtitles and animated student guides whose lips move as they talk. No film crew needed.": "İngilizce seslendirme, Türkçe altyazı ve konuşurken dudakları hareket eden animasyon öğrenci rehberleri. Çekim ekibine gerek yok.", "04 · Stories": "04 · Hikâyeler", "Stories that start conversations.": "Sohbet başlatan hikâyeler.", "Questions, countdowns and polls keep followers talking to RDU every day.": "Sorular, geri sayımlar ve anketler sayesinde takipçiler her gün RDÜ ile etkileşimde kalır.", "05 · Your turn": "05 · Sıra sizde", "Now try the real thing.": "Şimdi kendiniz deneyin.", "Tap posts, swipe, play reels with sound and open stories.": "Gönderilere dokunun, kaydırın, Reels’i sesli izleyin ve hikâyeleri açın.", "Open the live demo →": "Canlı demoyu aç →", "Where the account is today": "Hesabın bugünkü durumu", "The account posts often. The posts rarely tell students why to choose RDU.": "Hesap sık paylaşım yapıyor. Ama gönderiler, öğrencilere neden RDÜ’yü seçmeleri gerektiğini nadiren anlatıyor.", "The last 12 posts on @raufdenktasuniv (26 Oct to 1 Dec 2026), sorted by what they are about:": "@raufdenktasuniv hesabındaki son 12 gönderi (26 Ekim – 1 Aralık 2026), konularına göre:", "<i style=\"background:#1B1513\"></i>National days · 5": "<i style=\"background:#1B1513\"></i>Milli günler · 5", "<i style=\"background:#2F7D6B\"></i>Events · 4": "<i style=\"background:#2F7D6B\"></i>Etkinlikler · 4", "<i style=\"background:#DF2122\"></i>Recruitment · 2": "<i style=\"background:#DF2122\"></i>Aday öğrenci · 2", "<i style=\"background:#C27A1E\"></i>Student life · 1": "<i style=\"background:#C27A1E\"></i>Öğrenci yaşamı · 1", "Source: public profile, viewed 5 Dec 2026. 4,421 followers, 0 following, 4 story highlights.": "Kaynak: herkese açık profil, 5 Aralık 2026’da incelendi. 4.421 takipçi, 0 takip edilen, 4 öne çıkan hikâye.", "Active, about three posts a week": "Aktif: haftada yaklaşık üç gönderi", "The habit is already there. The opportunity is in what those posts say and how they look.": "Düzenli paylaşım alışkanlığı zaten var. Asıl fırsat, bu gönderilerin ne anlattığında ve nasıl göründüğünde.", "None of the 12 explains the scholarship, a programme or how to apply": "12 gönderinin hiçbiri bursu, bir programı ya da nasıl başvurulacağını anlatmıyor", "The strongest facts on rdu.edu.tr (up to 80% for undergraduates, 50% for graduates, no separate application, 19 programmes) never reach the feed.": "rdu.edu.tr’deki en güçlü bilgiler (lisans öğrencilerine %80’e varan, lisansüstü öğrencilerine %50 burs, ayrı burs başvurusu gerekmemesi, 19 program) akışa hiç yansımıyor.", "Mostly posters, few people": "Çoğunlukla afiş, az insan", "Event and national-day posters lead. Only one recent post centres a student. Of the four recent reels, two are commemorative videos and one shows a student.": "Etkinlik ve milli gün afişleri ağırlıkta. Son gönderilerden yalnızca biri bir öğrenciyi merkeze alıyor. Son dört Reels’ten ikisi anma videosu, biri ise bir öğrenciyi gösteriyor.", "Mixed languages and styles": "Karışık diller ve tarzlar", "Turkish, English and Russian appear without a pattern, and every post uses a different template. A prospective student from abroad can't tell at a glance what RDU is.": "Türkçe, İngilizce ve Rusça belirli bir düzen olmadan kullanılıyor ve her gönderi farklı bir şablonla hazırlanıyor. Yurt dışından bir aday öğrenci, RDÜ’nün ne olduğunu ilk bakışta anlayamıyor.", "Five content pillars, one look, two languages.": "Beş içerik sütunu, tek görünüm, iki dil.", "Every post answers a question a future student actually asks. National days and announcements all stay, in the new design, while the university itself leads the feed.": "Her gönderi, aday bir öğrencinin gerçekten sorduğu bir soruyu yanıtlar. Milli günler ve duyuruların hepsi yeni tasarımla devam eder; akışın merkezinde ise üniversitenin kendisi yer alır.", "Study at RDU": "RDÜ’de okumak", "Scholarships, programmes, how to apply, entry dates.": "Burslar, programlar, başvuru adımları, kayıt tarihleri.", "Life in walled Nicosia": "Surlarla çevrili Lefkoşa’da yaşam", "Campus, the old city, housing, food, weekends.": "Kampüs, eski şehir, konaklama, yemek, hafta sonları.", "People of RDU": "RDÜ’nün insanları", "Real students, lecturers, alumni and the animated cast.": "Gerçek öğrenciler, akademisyenler, mezunlar ve animasyon karakterler.", "Events, recapped": "Etkinlikler ve özetleri", "Not only the poster before, a 20-second reel after.": "Yalnızca öncesinde bir afiş değil, sonrasında 20 saniyelik bir Reels.", "Identity and news": "Kurumsal kimlik ve haberler", "National days and announcements, in one calm template.": "Milli günler ve duyurular, tek ve sade bir şablonla.", "English first, Turkish second": "Önce İngilizce, sonra Türkçe", "English headline on every post for international applicants, a full Turkish caption below. Reels are always subtitled.": "Uluslararası adaylar için her gönderide İngilizce başlık, altında eksiksiz Türkçe açıklama. Reels her zaman altyazılı.", "One template family": "Tek şablon ailesi", "RDU red, Nicosia limestone, Archivo headlines and the logo seal in the same corner, so the grid reads as one brand.": "RDÜ kırmızısı, Lefkoşa’nın sarı taş tonları, Archivo başlıklar ve hep aynı köşede logo. Böylece profil tek bir marka gibi görünür.", "Real people at the centre": "Merkezde gerçek insanlar", "Real students and staff lead the feed. Animated characters carry explainers and are always labelled as AI.": "Akışta gerçek öğrenciler ve personel öne çıkar. Animasyon karakterler bilgilendirici içerikleri anlatır ve her zaman yapay zekâ olarak etiketlenir.", "Every post has a next step": "Her gönderinin bir sonraki adımı var", "Apply link, a DM prompt, save or share. Admissions posts point to apply.rdu.edu.tr.": "Başvuru linki, DM daveti, kaydetme ya da paylaşma. Kayıtla ilgili gönderiler apply.rdu.edu.tr adresine yönlendirir.", "Feed posts": "Akış gönderileri", "Nine posts, ready to publish.": "Yayına hazır dokuz gönderi.", "Each post is shown at Instagram's 4:5 size with its caption in English and Turkish. The first one is a five-slide carousel: swipe it or use the arrows.": "Her gönderi Instagram’ın 4:5 boyutunda, İngilizce ve Türkçe açıklamasıyla gösteriliyor. İlki beş slaytlık kaydırmalı bir gönderi: kaydırın ya da okları kullanın.", "The scholarship, explained in five slides.": "Burs, beş slaytta anlatıldı.", "Carousel · 5 slides · Study at RDU": "Kaydırmalı · 5 slayt · RDÜ’de okumak", "AI character art": "Yapay zekâ karakter çizimi", "Single image · People of RDU": "Tek görsel · RDÜ’nün insanları", "Single image · Study at RDU": "Tek görsel · RDÜ’de okumak", "Photorealistic AI reference": "Gerçekçi yapay zekâ referansı", "Single image · Life in walled Nicosia": "Tek görsel · Surlarla çevrili Lefkoşa’da yaşam", "Carousel recap · Events": "Kaydırmalı özet · Etkinlikler", "Single image · Identity and news": "Tek görsel · Kurumsal kimlik ve haberler", "Pure design, no AI": "Tamamen tasarım, yapay zekâ yok", "Image key: <span class=\"ai photo\" style=\"display:inline-flex\">photorealistic AI reference, to be replaced with real RDU photos</span> · <span class=\"ai char\" style=\"display:inline-flex\">AI character art</span> · <span class=\"ai type\" style=\"display:inline-flex\">pure design, no AI</span>": "Görsel türleri: <span class=\"ai photo\" style=\"display:inline-flex\">gerçekçi yapay zekâ referansı, gerçek RDÜ fotoğraflarıyla değiştirilecek</span> · <span class=\"ai char\" style=\"display:inline-flex\">yapay zekâ karakter çizimi</span> · <span class=\"ai type\" style=\"display:inline-flex\">tamamen tasarım, yapay zekâ yok</span>", "Three reels you can play, no film crew needed.": "İzleyebileceğiniz üç Reels, çekim ekibi gerekmeden.", "Real MP4 videos, ready to upload: English voice, Turkish subtitles, no film crew. Press play. Each comes with its shot-by-shot script.": "Yüklemeye hazır gerçek MP4 videolar: İngilizce seslendirme, Türkçe altyazı, çekim ekibi yok. Oynat’a basın. Her birinin sahne sahne senaryosu yanında.", "Ask Ela: is the 80% scholarship real?": "Ela’ya Sor: %80 burs gerçek mi?", "Talking character, lip-synced · 23 s": "Konuşan karakter, dudak senkronlu · 23 sn", "Voice: Ela, English voice · Turkish subtitles": "Ses: Ela, İngilizce seslendirme · Türkçe altyazı", "Hook on screen. Ela asks the question straight to camera.": "Açılış: soru ekranda yazıyor, Ela soruyu doğrudan kameraya soruyor.", "Ela answers with the two rates. Rates appear as text.": "Ela iki oranla yanıt veriyor. Oranlar ekranda yazı olarak beliriyor.", "Cut to Tobi celebrating. “No separate application.”": "Sevinçle zıplayan Tobi’ye geçiş. “Ayrı başvuru yok.”", "Back to Ela, call to action and apply link.": "Yeniden Ela: harekete çağrı ve başvuru linki.", "Produced without filming: an English text-to-speech voice, Turkish subtitles burned in, and lips that move with the voice. Calm on purpose, with no music, because this one explains. A new episode every week answers a real question from DMs.": "Hiç çekim yapılmadan üretildi: metinden sese İngilizce seslendirme, videoya gömülü Türkçe altyazı ve sesle birlikte hareket eden dudaklar. Bilerek sakin ve müziksiz, çünkü bu video bilgi veriyor. Her hafta yeni bir bölüm, DM’lerden gelen gerçek bir soruyu yanıtlar.", "A day in Software Engineering at RDU": "RDÜ Yazılım Mühendisliğinde bir gün", "Day-in-the-life, creator-style edit · 34 s": "“Bir günüm” formatı, içerik üreticisi tarzı kurgu · 34 sn", "Voice: Arash, English voice · Turkish subtitles": "Ses: Arash, İngilizce seslendirme · Türkçe altyazı", "Hook: “A day in Software Engineering”, Arash to camera, then a glimpse of the team.": "Açılış: “Yazılım Mühendisliğinde bir gün”. Arash kameraya konuşuyor, ardından ekipten kısa bir kare.", "08:40. Walk through the old city, coffee, the campus gate.": "08:40. Eski şehirde yürüyüş, kahve, kampüs kapısı.", "10:00. Arash talks to camera in the lab, then code close-ups.": "10:00. Arash laboratuvarda kameraya konuşuyor, ardından kod yakın çekimleri.", "12:30. Lunch and çay with Ela and Tobi in a charming old café.": "12:30. Ela ve Tobi ile şirin, tarihi bir kafede öğle yemeği ve çay.", "14:00. Team sprint at the whiteboard, “All tests passed” high-five.": "14:00. Beyaz tahta başında takım sprinti, “Tüm testler geçti” sevinci.", "22:00. Night study by a window over the lit old city.": "22:00. Işıklı eski şehre bakan bir pencerenin önünde gece çalışması.", "Arash to camera, then the red end card: “Come build with us.”": "Arash kameraya konuşuyor, ardından kırmızı kapanış kartı: “Gel, birlikte üretelim.”", "Edited like a creator reel: beat cuts, camera moves, whip and zoom transitions, animated text and sound effects, with the music dipping under the voice. The same timings become a template any RDU student can film on a phone.": "Bir içerik üreticisinin Reels’i gibi kurgulandı: ritme oturan kesmeler, kamera hareketleri, hızlı kaydırma ve zoom geçişleri, animasyonlu yazılar ve ses efektleri. Konuşma sırasında müzik kendiliğinden kısılıyor. Aynı zamanlama, herhangi bir RDÜ öğrencisinin telefonla çekebileceği bir şablona dönüşüyor.", "POV: your campus is inside a 16th-century wall": "POV: Kampüsün 16. yüzyıldan kalma surların içinde", "POV trend format, cuts on the beat · 26 s": "POV trend formatı, ritme oturan kesmeler · 26 sn", "Voice: Tobi, Nigerian English voice · Turkish subtitles": "Ses: Tobi, Nijerya aksanlı İngilizce · Türkçe altyazı", "Tobi on the city walls says the hook to camera.": "Tobi şehir surlarında açılış cümlesini kameraya söylüyor.", "Morning coffee in a 400-year-old caravanserai.": "400 yıllık bir handa sabah kahvesi.", "Studying in a sunny stone courtyard, then the acceptance-letter jump.": "Güneşli, taş bir avluda ders çalışma, ardından kabul mektubuyla sevinç sıçrayışı.", "Sunset on the walls with Ela and Arash, then a selfie.": "Ela ve Arash ile surlarda gün batımı, ardından bir selfie.", "Graduation cap toss, then the end card: “Your next chapter.”": "Mezuniyet kepleri havaya atılıyor, ardından kapanış kartı: “Yeni sayfan.”", "Short and loopable, made to be shared and rewatched. Cuts land on the beat, so the edit works with whichever sound is trending that week. Every shot is a real spot in the old city we can refilm with real students.": "Kısa ve tekrar tekrar izlenebilir; paylaşılmak için yapıldı. Kesmeler ritme oturduğu için kurgu, o hafta trend olan her sesle uyumlu çalışır. Her sahne, eski şehirde gerçek öğrencilerle yeniden çekebileceğimiz gerçek bir yer.", "More reel formats that need no filming": "Çekim gerektirmeyen diğer Reels formatları", "Ask Tobi: what to pack for Nicosia": "Tobi’ye Sor: Lefkoşa’ya gelirken bavuluna ne koymalı?", "A weekly character Q&amp;A, answered from real DMs.": "DM’lerden gelen gerçek sorularla haftalık karakter soru-cevap serisi.", "Character lip-sync · 20 s": "Karakter, dudak senkronu · 20 sn", "3 things nobody tells you about studying in North Cyprus": "Kuzey Kıbrıs’ta okumakla ilgili kimsenin söylemediği 3 şey", "Bold kinetic text over campus photos, beat-synced.": "Kampüs fotoğrafları üzerinde, ritme oturan kalın ve hareketli yazılar.", "Motion text · 15 s": "Hareketli yazı · 15 sn", "Guess the programme from the desk": "Masaya bak, bölümü tahmin et", "Close-ups of a desk, reveal the department at the end.": "Bir çalışma masasından yakın çekimler; bölüm en sonda açıklanıyor.", "Photo sequence · 12 s": "Fotoğraf dizisi · 12 sn", "RDU in 15 seconds": "15 saniyede RDÜ", "Fast montage of the old city, studios, labs and games.": "Eski şehir, atölyeler, laboratuvarlar ve maçlardan hızlı bir kurgu.", "Montage · 15 s": "Kurgu · 15 sn", "A lecturer answers in 30 seconds": "Bir akademisyen 30 saniyede yanıtlıyor", "One question, one answer, filmed on a phone in one take.": "Tek soru, tek cevap; telefonla, tek seferde çekilir.", "Selfie video · 30 s": "Selfie video · 30 sn", "Event recap in 20 seconds": "20 saniyede etkinlik özeti", "Five moments and one quote from every seminar or match.": "Her seminer ya da maçtan beş an ve bir alıntı.", "Recap · 20 s": "Özet · 20 sn", "The cast": "Karakterler", "Ela, Tobi and Arash: three students, three countries, one walled city.": "Ela, Tobi ve Arash: üç öğrenci, üç ülke, surlarla çevrili tek bir şehir.", "A recurring animated cast gives RDU a face that is consistent from post to post and can explain things on camera at any time. They complement real students, never replace them.": "Sürekli yer alan bir animasyon karakter ekibi, RDÜ’ye her gönderide tutarlı bir yüz kazandırır ve konuları istenen her an kamera karşısında anlatabilir. Karakterler gerçek öğrencileri tamamlar, asla onların yerini almaz.", "Turkish Cypriot · Architecture": "Kıbrıslı Türk · Mimarlık", "Host of #AskEla: scholarships, applying, first weeks.": "#AskEla serisinin sunucusu: burslar, başvuru, ilk haftalar.", "Nigerian · International Relations": "Nijeryalı · Uluslararası İlişkiler", "Life in Nicosia, housing, weekends, culture.": "Lefkoşa’da yaşam, konaklama, hafta sonları, kültür.", "Iranian · Software Engineering": "İranlı · Yazılım Mühendisliği", "Labs, projects, exam season, tech careers.": "Laboratuvarlar, projeler, sınav dönemi, teknoloji kariyerleri.", "<b>Honesty rule.</b> The characters are always labelled \"AI character\" in the caption and are never presented as real students. Testimonials and student stories only ever come from real people, with their consent.": "<b>Dürüstlük kuralı.</b> Karakterler açıklamada her zaman “Yapay zekâ karakteri” olarak etiketlenir ve asla gerçek öğrenci gibi sunulmaz. Öğrenci görüşleri ve hikâyeleri yalnızca gerçek kişilerden, onların izniyle alınır.", "Highlights, stories and bio": "Öne çıkanlar, hikâyeler ve biyografi", "A profile that answers the first questions before anyone asks.": "Kimse sormadan ilk soruları yanıtlayan bir profil.", "Eight custom highlight icons, drawn as one set. Today's four highlights become eight that cover the full student journey.": "Tek bir set olarak çizilmiş sekiz özel öne çıkan simgesi. Bugünkü dört öne çıkan, öğrencinin tüm yolculuğunu kapsayan sekiz başlığa dönüşüyor.", "Story templates: a question box run by Ela every week, and an event countdown for seminars and games.": "Hikâye şablonları: her hafta Ela’nın yürüttüğü bir soru kutusu ve seminerler ile maçlar için bir etkinlik geri sayımı.", "Four-week plan": "Dört haftalık plan", "December, mapped out: three posts and two reels a week.": "Aralık ayının planı hazır: haftada üç gönderi ve iki Reels.", "Stories run daily on top of this. Holiday weeks lean on reels and recaps that can be prepared ahead.": "Hikâyeler bunlara ek olarak her gün paylaşılır. Tatil haftalarında önceden hazırlanabilen Reels ve özetlere ağırlık verilir.", "Week": "Hafta", "Mon": "Pzt", "Tue": "Sal", "Wed": "Çar", "Thu": "Per", "Fri": "Cum", "Sat": "Cmt", "Sun": "Paz", "Week 1<small>7–13 Dec</small>": "1. Hafta<small>7–13 Ara</small>", "<small>Post</small>Meet the cast": "<small>Gönderi</small>Karakterlerle tanışın", "<small>Reel</small>Ask Ela: 80% scholarship": "<small>Reels</small>Ela’ya Sor: %80 burs", "<small>Carousel</small>Scholarship in 5 slides": "<small>Kaydırmalı</small>5 slaytta burs", "<small>Post</small>Campus inside the walls": "<small>Gönderi</small>Surların içindeki kampüs", "<small>Reel</small>POV: 16th-century wall": "<small>Reels</small>POV: 16. yüzyıl surları", "Week 2<small>14–20 Dec</small>": "2. Hafta<small>14–20 Ara</small>", "<small>Post</small>Software Engineering": "<small>Gönderi</small>Yazılım Mühendisliği", "<small>Reel</small>A day in Software Eng.": "<small>Reels</small>Yazılım Müh.’de bir gün", "<small>Post</small>RDU Basketball": "<small>Gönderi</small>RDÜ Basketbol", "<small>Carousel</small>Seminar recap": "<small>Kaydırmalı</small>Seminer özeti", "<small>Reel</small>Event in 20 seconds": "<small>Reels</small>20 saniyede etkinlik", "Week 3<small>21–27 Dec</small>": "3. Hafta<small>21–27 Ara</small>", "<small>Post</small>Alumni stories launch": "<small>Gönderi</small>Mezun hikâyeleri başlıyor", "<small>Reel</small>3 things about North Cyprus": "<small>Reels</small>Kuzey Kıbrıs hakkında 3 şey", "<small>Post</small>Exam-season support": "<small>Gönderi</small>Sınav dönemi desteği", "<small>Post</small>Winter break hours": "<small>Gönderi</small>Kış tatili çalışma saatleri", "<small>Reel</small>Ask Tobi: what to pack": "<small>Reels</small>Tobi’ye Sor: bavuluna ne koymalı?", "Week 4<small>28 Dec–3 Jan</small>": "4. Hafta<small>28 Ara–3 Oca</small>", "<small>Carousel</small>2026 at RDU, in 10 photos": "<small>Kaydırmalı</small>10 fotoğrafta RDÜ’de 2026", "<small>Reel</small>RDU in 15 seconds": "<small>Reels</small>15 saniyede RDÜ", "<small>Post</small>Happy New Year 2027": "<small>Gönderi</small>Mutlu yıllar 2027", "<small>Post</small>Admissions: how to apply": "<small>Gönderi</small>Kayıt: nasıl başvurulur", "<small>Reel</small>Ask Ela: how to apply": "<small>Reels</small>Ela’ya Sor: nasıl başvurulur", "<i class=\"k-adm\"></i>Study at RDU": "<i class=\"k-adm\"></i>RDÜ’de okumak", "<i class=\"k-life\"></i>Life in Nicosia": "<i class=\"k-life\"></i>Lefkoşa’da yaşam", "<i class=\"k-ppl\"></i>People of RDU": "<i class=\"k-ppl\"></i>RDÜ’nün insanları", "<i class=\"k-evt\"></i>Events": "<i class=\"k-evt\"></i>Etkinlikler", "<i class=\"k-id\"></i>Identity and news": "<i class=\"k-id\"></i>Kurumsal kimlik ve haberler", "Stories every day, not shown.": "Hikâyeler her gün paylaşılır, tabloda gösterilmedi.", "See it as a real Instagram page.": "Gerçek bir Instagram sayfası gibi inceleyin.", "Open the profile, tap posts, swipe the carousel, play reels with sound and open stories.": "Profili açın, gönderilere dokunun, kaydırmalı gönderiyi kaydırın, Reels’i sesli izleyin ve hikâyeleri açın.", "Proposal": "Teklif", "Start with a four-week pilot.": "Dört haftalık bir pilotla başlayalım.", "A short, low-risk trial. At the end you get a report with the numbers, and you decide whether to continue.": "Kısa ve düşük riskli bir deneme. Sonunda rakamlarla bir rapor alırsınız ve devam edip etmeyeceğinize siz karar verirsiniz.", "A note on the images": "Görseller hakkında bir not", "Made with AI for this demo. Real where it matters.": "Bu demo için yapay zekâyla üretildi. Önemli olan her yerde gerçek.", "Every picture and video in this demo was made with AI: images in ChatGPT, voices with Microsoft's text-to-speech. That let me show the whole idea working before anyone picks up a camera.": "Bu demodaki tüm görseller ve videolar yapay zekâyla üretildi: görseller ChatGPT’de, sesler Microsoft’un metinden sese teknolojisiyle. Bu sayede, daha kimse kamerayı eline almadan fikrin tamamını çalışır hâlde gösterebildim.", "For the real account I'd use both. AI keeps us fast and consistent: the animated cast, series like Ask Ela, explainers, deadlines and quick trend posts, always labelled as AI. But students choose a university they can trust, and trust comes from seeing the real place and the real people. So the campus, the old city and real students, filmed with their consent, carry the posts that show what life at RDU actually looks like. Anything that shows a real person or a real place will be real.": "Gerçek hesapta ikisini birlikte kullanırdım. Yapay zekâ hız ve tutarlılık sağlar: animasyon karakterler, Ela’ya Sor gibi seriler, bilgilendirici içerikler, son başvuru tarihleri ve hızlı trend gönderileri. Bunlar her zaman yapay zekâ olarak etiketlenir. Ama öğrenciler güvenebilecekleri bir üniversiteyi seçer ve bu güven, gerçek mekânı ve gerçek insanları görmekten gelir. Bu yüzden RDÜ’de hayatın gerçekte nasıl olduğunu gösteren gönderilerde kampüs, eski şehir ve izinleri alınarak çekilen gerçek öğrenciler yer alır. Gerçek bir kişiyi ya da gerçek bir yeri gösteren her şey gerçek olacak.", "What I deliver": "Neler teslim ediyorum", "12 feed posts and 8 reels, designed and captioned in English and Turkish": "İngilizce ve Türkçe açıklamalarıyla tasarlanmış 12 gönderi ve 8 Reels", "Daily stories, including Ela's weekly question box": "Ela’nın haftalık soru kutusu dahil her gün hikâye", "8 new highlight covers and a new bio": "8 yeni öne çıkan kapağı ve yeni bir biyografi", "Replies drafted for common DM questions": "Sık gelen DM soruları için hazır yanıt taslakları", "What I need from RDU": "RDÜ’den neye ihtiyacım var", "One contact person who approves posts within two working days": "Gönderileri iki iş günü içinde onaylayan bir yetkili kişi", "Permission to photograph and film on campus and at events": "Kampüste ve etkinliklerde fotoğraf ve video çekme izni", "The events calendar and admissions dates": "Etkinlik takvimi ve kayıt tarihleri", "Access to existing photos of the campus and students": "Kampüsün ve öğrencilerin mevcut fotoğraflarına erişim", "What we'll measure": "Neyi ölçeceğiz", "Reach and accounts reached outside Cyprus": "Erişim ve Kıbrıs dışından erişilen hesaplar", "Saves and shares per post": "Gönderi başına kaydetme ve paylaşım sayısı", "Profile visits and link clicks to apply.rdu.edu.tr": "Profil ziyaretleri ve apply.rdu.edu.tr linkine tıklamalar", "Direct messages from prospective students": "Aday öğrencilerden gelen direkt mesajlar", "After the pilot: the next six months.": "Pilottan sonra: önümüzdeki altı ay.", "Month 1": "1. Ay", "A photo and video day on campus with real students": "Kampüste gerçek öğrencilerle bir fotoğraf ve video çekim günü", "Launch the new profile, bio and highlights": "Yeni profil, biyografi ve öne çıkanların yayına alınması", "3 posts and 2 reels a week, daily stories": "Haftada 3 gönderi ve 2 Reels, her gün hikâye", "First report with the numbers": "Rakamlarla ilk rapor", "Months 2–3": "2–3. Aylar", "Grow the series": "Serileri büyütmek", "Weekly series: “Ask Ela”, a day in each department, student stories": "Haftalık seriler: “Ela’ya Sor”, her bölümde bir gün, öğrenci hikâyeleri", "Every department filmed for real, replacing the AI references": "Her bölüm gerçekten çekilir ve yapay zekâ referanslarının yerini alır", "The same reels reused on TikTok and YouTube Shorts": "Aynı Reels videoları TikTok ve YouTube Shorts’ta da kullanılır", "Months 4–6": "4–6. Aylar", "Admissions season": "Kayıt dönemi", "Campaign around application and scholarship dates": "Başvuru ve burs tarihleri etrafında kampanya", "Content for students in Türkiye and abroad, in English and Turkish": "Türkiye’deki ve yurt dışındaki öğrenciler için İngilizce ve Türkçe içerik", "Monthly dashboard: reach, messages, link clicks to apply": "Aylık rapor paneli: erişim, mesajlar, başvuru linkine tıklamalar", "Why a Software Engineering student?": "Neden bir Yazılım Mühendisliği öğrencisi?", "I'm on campus every day, I know what students ask and where the real stories are, and I can build what a content agency can't: pages like this one, link-in-bio pages, story templates, an assistant that answers common comments and DMs automatically, and simple dashboards that track how the account grows.": "Her gün kampüsteyim; öğrencilerin ne sorduğunu ve gerçek hikâyelerin nerede olduğunu biliyorum. Ayrıca bir içerik ajansının yapamayacağı şeyleri geliştirebilirim: bunun gibi sayfalar, link-in-bio sayfaları, hikâye şablonları, sık gelen yorum ve DM’leri otomatik yanıtlayan bir asistan ve hesabın nasıl büyüdüğünü takip eden basit rapor panelleri.", "<b>Rauf Denktaş University · Instagram content demo</b><br>Prepared by <b>Saghar Mohammadzadeh</b>, RDU Software Engineering student, December 2026 · <a href=\"mailto:250503121@rdu.edu.tr\">250503121@rdu.edu.tr</a><br>Facts from <a href=\"https://www.rdu.edu.tr/programs\">rdu.edu.tr/programs</a>, <a href=\"https://www.rdu.edu.tr/admissions/scholarships\">rdu.edu.tr/admissions/scholarships</a> and the public <a href=\"https://www.instagram.com/raufdenktasuniv/\">@raufdenktasuniv</a> profile.": "<b>Rauf Denktaş Üniversitesi · Instagram içerik demosu</b><br>Hazırlayan: <b>Saghar Mohammadzadeh</b>, RDÜ Yazılım Mühendisliği öğrencisi, Aralık 2026 · <a href=\"mailto:250503121@rdu.edu.tr\">250503121@rdu.edu.tr</a><br>Bilgiler <a href=\"https://www.rdu.edu.tr/programs\">rdu.edu.tr/programs</a>, <a href=\"https://www.rdu.edu.tr/admissions/scholarships\">rdu.edu.tr/admissions/scholarships</a> ve herkese açık <a href=\"https://www.instagram.com/raufdenktasuniv/\">@raufdenktasuniv</a> profilinden alınmıştır.", "All images on this page are AI-generated concept visuals made with ChatGPT. Photorealistic scenes are references only: published posts will use real RDU photography wherever real people or places are shown. The RDU logo belongs to Rauf Denktaş University.": "Bu sayfadaki tüm görseller, ChatGPT ile üretilmiş yapay zekâ konsept görselleridir. Gerçekçi sahneler yalnızca referanstır: yayınlanan gönderilerde, gerçek kişi ya da mekânların gösterildiği her yerde gerçek RDÜ fotoğrafları kullanılacaktır. RDÜ logosu Rauf Denktaş Üniversitesi’ne aittir.", "Live demo": "Canlı demo", "This is how @raufdenktasuniv could look.": "@raufdenktasuniv böyle görünebilir.", "Tap a post to open it, swipe the carousel": "Açmak için bir gönderiye dokunun, kaydırmalı gönderiyi kaydırın", "Double-tap a photo to like it": "Beğenmek için fotoğrafa iki kez dokunun", "Open a reel: it plays with sound": "Bir Reels açın: sesli oynar", "Tap the profile photo or a highlight for stories": "Hikâyeler için profil fotoğrafına ya da bir öne çıkana dokunun", "“See translation” shows the Turkish caption": "“See translation” düğmesi Türkçe açıklamayı gösterir", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"></path></svg>Full screen view": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"></path></svg>Tam ekran görünüm", "← Back to the proposal": "← Teklife geri dön", "Concept demo, not the official account. Images are AI-generated concept visuals.": "Konsept demo, resmî hesap değildir. Görseller yapay zekâyla üretilmiş konsept görsellerdir."};
+const SKIP='.post,.capw,.lang,.lsw,.reel,video,.screen,.tscr,.story,.biobox .old,.biobox .new,.hls,#hlMini,.sim-phone,#units,.fs-exit,script,style,svg';
+const ROOTS='nav .links,.navcta,header .txt,.tapme .pulse,#tour .tour-head,#tour .tour-cap,#tour .tour-cta,main,section.band,footer,.sim-side';
+const norm=h=>h.replace(/\s+/g,' ').trim();
+let items=null;
+function collect(){
+ const set=new Set();
+ document.querySelectorAll(ROOTS).forEach(r=>{[r,...r.querySelectorAll('*')].forEach(el=>{
+  if(el.closest(SKIP))return;
+  if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))set.add(el);});});
+ const all=[...set];
+ return all.filter(el=>!all.some(o=>o!==el&&o.contains(el))).map(el=>({el,en:el.innerHTML,key:norm(el.innerHTML)}));
+}
+function setLang(l){
+ if(!items)items=collect();
+ items.forEach(it=>{const t=TR_DICT[it.key];it.el.innerHTML=l==='tr'&&t?t:it.en;});
+ document.documentElement.lang=l;
+ document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===l?'true':'false'));
+ document.querySelectorAll('#gal .lang button[data-l="'+l+'"]').forEach(b=>b.click());
+ try{localStorage.setItem('rduLang',l);}catch(e){}
+}
+window.__i18nKeys=()=>collect().map(x=>x.key);
+document.querySelectorAll('.lsw button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.ui)));
+let saved='en';try{saved=localStorage.getItem('rduLang')||'en';}catch(e){}
+if(saved==='tr')setLang('tr');
+})();
+</script>
+</body>
+</html>
